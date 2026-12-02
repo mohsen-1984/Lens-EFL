@@ -1,14 +1,22 @@
 name: check
-on: [push, pull_request]
+# Every push to any branch (pull requests opened through the assistant's proxy start no pull_request run) and
+# every pull request.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Checker — zero errors and warnings
         run: node tools/check.js
-      - name: docs/out matches the data
+      - name: out/ matches the data
         run: node tools/render.js --verify
+      - name: build.html in headless Chrome, from file://, gives the same Markdown
+        run: node tools/headless-build.js

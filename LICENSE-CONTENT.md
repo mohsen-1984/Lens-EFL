@@ -1,8 +1,8 @@
 # مجوز محتوا — Content License
 
-محتوای لنز (Lens EFL)، یعنی همهٔ فایل‌های `docs/data/`، جزوه‌ها و سندهای `docs/out/`، فایل‌های PDF و Word در `docs/downloads/`، و نشان در `docs/brand/`، تحت مجوز **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** منتشر می‌شود.
+محتوای لنز (Lens EFL)، یعنی همهٔ فایل‌های `data/`، جزوه‌ها و سندهای `out/`، فایل‌های PDF و Word در `downloads/`، و نشان در `assets/brand/`، تحت مجوز **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** منتشر می‌شود.
 
-The content of Lens EFL — all files in `docs/data/`, the handbooks and documents in `docs/out/`, the PDF and Word files in `docs/downloads/`, and the logo in `docs/brand/` — is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
+The content of Lens EFL — all files in `data/`, the handbooks and documents in `out/`, the PDF and Word files in `downloads/`, and the logo in `assets/brand/` — is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
 
 - خلاصهٔ فارسی: https://creativecommons.org/licenses/by-sa/4.0/deed.fa
 - Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode

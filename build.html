@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><style>.lens{fill:%231FA3A0}.frame{stroke:%231D2B45}@media (prefers-color-scheme:dark){.lens{fill:%232BB8B4}.frame{stroke:%23F2F1EC}}</style><path d='M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z' class='lens'/><g class='frame' fill='none' stroke-width='4' stroke-linecap='round'><circle cx='16.5' cy='23.25' r='11'/><circle cx='31.5' cy='23.25' r='11'/><path d='M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75'/></g></svg>
+">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لنز — Lens EFL · ساخت و وارسی</title>
+<style>
+  :root{
+    --bg:#F3F6F5; --panel:#FFFFFF; --ink:#1E2A2F; --muted:#5F6F74; --line:#D3DCDB;
+    --accent:#1F6F8B; --accent-ink:#FFFFFF; --warn:#A8581A; --ok:#2E7D5B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Vazirmatn, "Vazirmatn FD", system-ui, sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7}
+  header{padding:18px 24px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{margin:0;font-size:19px;font-weight:700}
+  header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  main{display:grid;grid-template-columns:280px 1fr;gap:0;height:calc(100% - 110px)}
+  aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:12px}
+  aside h2{font-size:13px;color:var(--muted);font-weight:600;margin:6px 4px 8px}
+  .file{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:right;
+        background:none;border:1px solid transparent;border-radius:6px;padding:8px 10px;margin-bottom:4px;
+        font:inherit;color:inherit;cursor:pointer}
+  .file:hover{border-color:var(--line)}
+  .file[aria-current="true"]{border-color:var(--accent);background:#EAF3F6}
+  .file:disabled{cursor:default;color:var(--muted)}
+  .file small{font-family:ui-monospace, monospace;direction:ltr;color:var(--muted)}
+  .tag{font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ready{border-color:var(--ok);color:var(--ok)}
+  section.work{display:flex;flex-direction:column;overflow:hidden}
+  .bar{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+  .bar strong{margin-left:auto;font-weight:600}
+  button.act{font:inherit;font-size:14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+             border-radius:6px;padding:6px 14px;cursor:pointer}
+  button.act.ghost{background:none;color:var(--accent)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .msgs{padding:8px 16px;font-size:13px;color:var(--warn);border-bottom:1px solid var(--line);background:#FFF8F1;display:none}
+  .msgs.show{display:block}
+  .msgs ul{margin:0;padding-right:18px}
+  pre{margin:0;flex:1;overflow:auto;padding:16px 20px;white-space:pre-wrap;word-break:break-word;
+      font-family:Vazirmatn, system-ui, sans-serif;font-size:14px;line-height:1.8;unicode-bidi:plaintext}
+  .empty{color:var(--muted);padding:24px}
+  .tabs{display:flex;gap:4px;margin-top:10px}
+  .tabs button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;padding:6px 14px;cursor:pointer;color:var(--muted)}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent);background:#EAF3F6}
+  header{padding-bottom:0}
+  main[hidden]{display:none}
+  main.check{grid-template-columns:1fr}
+  .summary{font-size:13px;color:var(--muted)}
+  .summary b{font-weight:700}
+  .sev-error{color:#B3261E}.sev-warn{color:var(--warn)}.sev-info{color:var(--muted)}
+  .filter{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .filter select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+  .results{overflow:auto;padding:12px 16px;flex:1}
+  details{border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:8px}
+  summary{cursor:pointer;padding:8px 12px;display:flex;gap:10px;align-items:baseline}
+  summary code{font-family:ui-monospace,monospace;direction:ltr;font-size:13px}
+  summary .n{margin-right:auto;font-size:13px;color:var(--muted)}
+  .rows{width:100%;border-collapse:collapse;font-size:13px}
+  .rows td{border-top:1px solid var(--line);padding:5px 10px;vertical-align:top}
+  .rows td.id{font-family:ui-monospace,monospace;direction:ltr;text-align:left;white-space:nowrap;color:var(--muted)}
+  .rows td.tx{unicode-bidi:plaintext;color:var(--muted)}
+  .rule-text{padding:0 12px 8px;font-size:13px;color:var(--muted)}
+  /* گروه‌های registry در فهرست کناری */
+  .grp{margin:0 0 14px;padding:8px 8px 4px;border-radius:8px;border-right:4px solid var(--line);background:#FAFBFB}
+  .grp.bible{border-right-color:var(--accent);background:#EEF5F7}
+  .grp.conv{border-right-color:#5F6F74}
+  .grp.cat{border-right-color:#9DBFCB}
+  .grp h2{margin:0 2px 2px;font-size:13px;color:var(--ink);font-weight:700}
+  .grp p.role{margin:0 2px 8px;font-size:12px;color:var(--muted);line-height:1.6}
+  .grp h3{margin:8px 4px 4px;font-size:12px;color:var(--muted);font-weight:600}
+  .file .meta{display:block;font-size:11px;color:var(--muted)}
+  .file .sz{font-size:11px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+  .file .sz.hi{color:var(--warn)}
+  /* زبانهٔ نشان‌ها و رنگ‌ها */
+  .assets{overflow:auto;padding:16px 20px;flex:1}
+  .assets h2{font-size:16px;margin:18px 0 6px}
+  .assets p.note{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .sw div{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden;font-size:13px}
+  .sw i{display:block;height:46px;border-bottom:1px solid var(--line)}
+  .sw b{display:block;padding:6px 10px 0}
+  .sw code,.at code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+  .sw span{display:block;padding:0 10px 8px;color:var(--muted)}
+  .at{border-collapse:collapse;width:100%;font-size:13px;background:var(--panel)}
+  .at td,.at th{border:1px solid var(--line);padding:6px 10px;text-align:right;vertical-align:top}
+  .at th{background:var(--bg);font-weight:600}
+  .glyph{font-size:18px;letter-spacing:1px;direction:ltr;unicode-bidi:isolate}
+  .marks{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .marks figure{margin:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px}
+  .marks figcaption{font-size:12px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}
+  @media (max-width:760px){ main{grid-template-columns:1fr;height:auto} aside{border-left:0;border-bottom:1px solid var(--line)} pre{min-height:60vh} }
+</style>
+</head>
+<body>
+<header>
+  <h1>لنز — Lens EFL · ساخت و وارسی</h1>
+  <p>فایل‌های پوشهٔ <span dir="ltr">data/</span> را می‌خواند، Markdown می‌سازد و همهٔ قواعد خودکار را می‌سنجد. همه‌چیز آفلاین است.</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-build" aria-selected="true">ساخت Markdown</button>
+    <button role="tab" id="tab-check" aria-selected="false">وارسی</button>
+    <button role="tab" id="tab-assets" aria-selected="false">نشان‌ها و رنگ‌ها</button>
+  </nav>
+</header>
+<main id="view-build">
+  <aside>
+    <div id="files"></div>
+  </aside>
+  <section class="work">
+    <div class="bar">
+      <strong id="current">فایلی انتخاب نشده</strong>
+      <button class="act ghost" id="copy" disabled>کپی</button>
+      <button class="act" id="download" disabled>دانلود .md</button>
+      <button class="act ghost" id="all">دانلود همهٔ فایل‌های آماده</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <pre id="out"><span class="empty">از فهرست، یک فایل آماده را انتخاب کن.</span></pre>
+  </section>
+</main>
+<main id="view-check" class="check" hidden>
+  <section class="work">
+    <div class="bar">
+      <button class="act" id="run">اجرای وارسی</button>
+      <span id="summary" class="summary"></span>
+      <label class="filter">شدت
+        <select id="fsev"><option value="">همه</option><option value="error">خطا</option><option value="warn">هشدار</option><option value="info">اطلاع</option></select>
+      </label>
+      <label class="filter">فایل
+        <select id="ffile"><option value="">همه</option></select>
+      </label>
+      <button class="act ghost" id="dlreport" disabled>دانلود گزارش .md</button>
+      <button class="act ghost" id="dlbase" disabled>ثبت Idهای فعلی به‌عنوان مبنا</button>
+      <button class="act ghost" id="cmubtn" title="فایل cmudict.dict را از github.com/cmusphinx/cmudict انتخاب کن؛ فقط کلمه‌های لازم در cmudict-subset.js دانلود می‌شوند">ساخت زیرمجموعهٔ CMUdict</button>
+      <input type="file" id="cmufile" accept=".dict,.txt" hidden>
+    </div>
+    <div id="results" class="results"><p class="empty">«اجرای وارسی» را بزن. هر مورد با Id قاعده و Id رکورد گزارش می‌شود.</p></div>
+  </section>
+</main>
+<main id="view-assets" class="check" hidden>
+  <section class="work">
+    <div id="assets" class="assets"><p class="empty">در حال بار شدن…</p></div>
+  </section>
+</main>
+
+<script src="data/registry.js"></script>
+
+<script src="lib/Render.js"></script>
+
+<script src="lib/Check.js"></script>
+
+<script>
+/* ═════════════ رابط کاربری ═════════════ */
+(function () {
+  const reg = (window.EFL && EFL.registry) ? EFL.registry : null;
+  const $ = s => document.querySelector(s);
+  const filesBox = $('#files'), out = $('#out'), msgs = $('#msgs');
+  let current = null, lastMd = '', lastReport = '';
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  if (!reg) { out.textContent = 'فایل data/registry.js پیدا نشد. build.html باید کنار پوشهٔ data باشد.'; return; }
+
+  /* زبانه‌ها */
+  function tab(which) {
+    ['build', 'check', 'assets'].forEach(t => { $('#tab-' + t).setAttribute('aria-selected', which === t); $('#view-' + t).hidden = which !== t; });
+  }
+  $('#tab-build').onclick = () => tab('build');
+  $('#tab-check').onclick = () => tab('check');
+  $('#tab-assets').onclick = () => tab('assets');
+
+  function loadScript(src) {
+    return new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+  }
+  reg.files = EFLRender.flat(reg);
+  const ready = reg.files.filter(f => f.status === 'ready');
+  (async () => {                       // ترتیبی، چون قطعه‌های یک جزوه به هم وابسته‌اند
+    for (const f of ready) {
+      let ok = true;
+      for (const p of (f.paths || [f.path])) ok = (await loadScript('data/' + p)) && ok;
+      f.loaded = ok;
+    }
+    EFLRender.assemble(EFL);
+    if (EFL.baseline) EFLCheck.baseline = EFL.baseline;
+    try { const tmp = { issues: [], add() {} }; EFLCheck.sizes(EFL.files, tmp); } catch (e) { EFLCheck.sizeTable = []; }
+    drawList();
+    drawAssets();
+  })();
+
+  /* فهرست کناری با همان سه نوع رکورد registry */
+  function drawList() {
+    filesBox.innerHTML = '';
+    const ff = $('#ffile');
+    const max = (EFL.files.C00S && EFL.files.C00S.envelope && EFL.files.C00S.envelope.maxBytes) || 256000;
+    const sizeOf = f => (EFLCheck.sizeTable || []).filter(x => x.file === f.id);
+    const button = (f, title, meta) => {
+      const b = document.createElement('button');
+      b.className = 'file'; b.disabled = !(f.status === 'ready' && f.loaded);
+      const label = f.status !== 'ready' ? 'در راه' : (f.loaded ? 'آماده' : 'بار نشد');
+      const sz = sizeOf(f).map(x => { const pc = Math.round(100 * x.bytes / max); return '<span class="sz' + (pc >= 95 ? ' hi' : '') + '" title="' + esc(x.path) + '">' + Math.round(x.bytes / 1024) + ' KB · ' + pc + '%</span>'; }).join(' ');
+      b.innerHTML = '<span><small>' + f.id + '</small> ' + esc(title) + (meta || sz ? '<span class="meta">' + esc(meta || '') + (meta && sz ? ' · ' : '') + sz + '</span>' : '') + '</span><span class="tag ' + (f.loaded ? 'ready' : '') + '">' + label + '</span>';
+      b.onclick = () => select(f, b);
+      if (f.loaded) { const o = document.createElement('option'); o.value = f.id; o.textContent = f.id; ff.appendChild(o); }
+      return b;
+    };
+    const group = (cls, title, role) => {
+      const g = document.createElement('div'); g.className = 'grp ' + cls;
+      g.innerHTML = '<h2>' + title + '</h2><p class="role">' + role + '</p>';
+      filesBox.appendChild(g); return g;
+    };
+    const byId = id => reg.files.find(x => x.id === id);
+    const bible = group('bible', 'کتاب مقدس پروژه — Series Bible', 'تنها مرجع — Single Source of Truth — برای هر دو سری');
+    (reg.bible || []).forEach(e => bible.appendChild(button(byId(e.id), e.title ? e.title.fa : e.out, e.out)));
+    const conv = group('conv', 'قواعد سری — Series Conventions', 'آنچه مختص یک سری است');
+    (reg.conventions || []).forEach(e => conv.appendChild(button(byId(e.id), (e.series === 'G' ? 'قواعد سری گرامر' : 'قواعد سری تلفظ'), e.out)));
+    (reg.catalog || []).forEach(sr => {          // هر سری کاتالوگ جدای خودش را دارد
+      const cat = group('cat', 'کاتالوگ ' + sr.title.fa + ' — ' + sr.title.en.replace(/ Series$/, '') + ' Catalog' + (sr.status === 'planned' ? ' · در راه' : ''), 'جزوه ← درس؛ Id، شماره، سطح، پلهٔ نردبان، نوع کلمه، نقش‌ها و مبحث‌های مارپیچ هر درس فقط اینجا');
+      if (!(sr.handbooks || []).length) { const p = document.createElement('p'); p.className = 'role'; p.textContent = 'هنوز جزوه‌ای در کاتالوگ ثبت نشده'; cat.appendChild(p); }
+      (sr.handbooks || []).forEach(hb => {
+        const L = hb.lessons || [];
+        const meta = (L.length ? 'درس ' + L[0].n + '–' + L[L.length - 1].n : 'پیش از درس 1') + (hb.level && hb.level !== '—' ? ' · ' + hb.level : '') + ((hb.paths || []).length > 1 ? ' · ' + hb.paths.length + ' قطعه' : '');
+        cat.appendChild(button(byId(hb.id), hb.title.fa, meta));
+      });
+    });
+  }
+  /* زبانهٔ نشان‌ها و رنگ‌ها — همه از C00A؛ اینجا رنگ واقعاً دیده می‌شود، در Markdown فقط کد آن */
+  function drawAssets() {
+    const A = EFL.files.C00A, box = $('#assets');
+    if (!A) { box.innerHTML = '<p class="empty">C00-assets.js بار نشد.</p>'; return; }
+    const wh = l => esc((l || []).join(' · '));
+    const md = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+    let html = '<p class="note">' + md(A.intro || '') + '</p>';
+    if (A.colors) html += '<h2>رنگ‌ها — Colors</h2><div class="sw">' + A.colors.map(c => '<div><i style="background:' + c.hex + '"></i><b>' + esc(c.title.fa) + ' — ' + esc(c.title.en) + '</b><span><code>' + c.id + '</code> · <code>' + c.hex + '</code> · ' + wh(c.where) + '</span><span>' + md(c.use) + '</span></div>').join('') + '</div>';
+    if (A.progress) html += '<h2>نوار پیشرفت — Progress Bar</h2><p class="note">' + md(A.progressIntro || '') + '</p><table class="at"><tr><th>وضعیت</th><th>پیش‌نمایش روی سفید</th><th>رنگ متن</th><th>یادداشت</th></tr>' + A.progress.map(p => '<tr><td>' + esc(p.title.fa) + '</td><td><span class="glyph" style="color:' + p.hex + (p.bold ? ';font-weight:700' : '') + '">' + esc(p.glyph) + '</span></td><td><code>' + p.hex + '</code></td><td>' + md(p.note || '—') + '</td></tr>').join('') + '</table>';
+    if (A.fonts) html += '<h2>قلم‌ها — Fonts</h2><table class="at"><tr><th>قلم</th><th>کاربرد</th><th>کجا</th><th>یادداشت</th></tr>' + A.fonts.map(f => '<tr><td style="font-family:\'' + f.family + '\'">' + esc(f.family) + '</td><td>' + esc(f.use) + '</td><td>' + wh(f.where) + '</td><td>' + esc(f.note || '—') + '</td></tr>').join('') + '</table>';
+    if (A.svgs) html += '<h2>نشان‌های ثابت — Fixed Marks</h2><div class="marks">' + Object.entries(A.svgs).map(([k, v]) => '<figure' + (/dark/.test(k) ? ' style="background:#1D2B45;color:#F2F1EC"' : '') + '>' + v.svg + '<figcaption>' + esc(k) + '</figcaption></figure>').join('') + '</div>';
+    if (A.handoff) html += '<h2>پس از تبدیل — After Conversion</h2><p class="note">آنچه Markdown منتقل نمی‌کند و باید در Word، Kelk یا صفحهٔ وب اعمال شود.</p><table class="at"><tr><th>Id</th><th>کجا</th><th>کار</th></tr>' + A.handoff.map(x => '<tr><td><code>' + x.id + '</code></td><td>' + wh(x.where) + '</td><td>' + md(x.text) + '</td></tr>').join('') + '</table>';
+    box.innerHTML = html;
+  }
+  function select(f, btn) {
+    document.querySelectorAll('.file').forEach(x => x.removeAttribute('aria-current'));
+    btn.setAttribute('aria-current', 'true');
+    current = f;
+    const r = EFLRender.render(EFL.files, f);
+    lastMd = r.md; out.textContent = r.md;
+    $('#current').textContent = f.out;
+    $('#copy').disabled = $('#download').disabled = !r.md;
+    if (r.warnings.length) { msgs.innerHTML = '<ul>' + r.warnings.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>'; msgs.classList.add('show'); }
+    else { msgs.classList.remove('show'); msgs.innerHTML = ''; }
+  }
+  function download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: (type || 'text/markdown') + ';charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('#download').onclick = () => current && download(current.out, lastMd);
+  $('#copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText(lastMd).then(() => { $('#copy').textContent = 'کپی شد'; setTimeout(() => $('#copy').textContent = 'کپی', 1200); });
+  $('#all').onclick = () => {
+    reg.files.filter(f => f.status === 'ready' && f.loaded && f.out).forEach((f, i) => setTimeout(() => download(f.out, EFLRender.render(EFL.files, f).md), i * 400));
+  };
+
+  /* وارسی */
+  let lastRun = null;
+  const SEV = { error: 'خطا', warn: 'هشدار', info: 'اطلاع' };
+  function ruleIndex() {
+    const C = EFL.files.C00, G0 = EFL.files.G00 || {}, idx = {};
+    [].concat(C.voice, C.idRules, C.fileRules || [], C.markup.rules, C.typography, C.headings, C.bandRules, C.pitfallRules, C.register.persian, C.register.english, C.register.neutrality, C.prompts.rules,
+      G0.naming || [], G0.blockRules || [], G0.stress || [], G0.verbFormRules || [], G0.unitRules || [], G0.scopeRules || [], (EFL.files.P00 && EFL.files.P00.rules) || []).forEach(r => { if (r && r.id) idx[r.id] = r; });
+    (C.namespaces || []).forEach(n => idx[n.id] = { title: n.thing, text: 'الگو: ' + n.pattern });
+    return idx;
+  }
+  function drawResults() {
+    if (!lastRun) return;
+    const fs = $('#fsev').value, ff = $('#ffile').value, idx = ruleIndex();
+    const list = lastRun.issues.filter(i => (!fs || i.sev === fs) && (!ff || i.file === ff));
+    const groups = {}; list.forEach(i => (groups[i.rule] = groups[i.rule] || []).push(i));
+    const order = { error: 0, warn: 1, info: 2 };
+    const keys = Object.keys(groups).sort((a, b) => order[groups[a][0].sev] - order[groups[b][0].sev] || a.localeCompare(b));
+    const box = $('#results');
+    if (!keys.length) { box.innerHTML = '<p class="empty">موردی با این فیلتر نیست.</p>'; return; }
+    box.innerHTML = keys.map(k => {
+      const g = groups[k], r = idx[k];
+      const rows = g.slice(0, 300).map(i => '<tr><td class="id">' + esc(i.rec || i.unit || i.file) + '</td><td>' + esc(i.msg) + '</td><td class="tx">' + esc(i.text) + '</td></tr>').join('');
+      return '<details><summary><code>' + esc(k) + '</code><span class="sev-' + g[0].sev + '">' + SEV[g[0].sev] + '</span><span>' + esc(r ? r.title.fa : '') + '</span><span class="n">' + g.length + ' مورد</span></summary>'
+        + (r && r.text ? '<p class="rule-text">' + esc(r.text) + '</p>' : '') + '<table class="rows">' + rows + '</table>'
+        + (g.length > 300 ? '<p class="rule-text">… و ' + (g.length - 300) + ' مورد دیگر در گزارش کامل.</p>' : '') + '</details>';
+    }).join('');
+  }
+  $('#run').onclick = () => {
+    lastRun = EFLCheck.run(EFL.files, (f, e) => EFLRender.render(f, e));
+    const c = s => lastRun.issues.filter(i => i.sev === s).length;
+    $('#summary').innerHTML = '<b class="sev-error">' + c('error') + '</b> خطا · <b class="sev-warn">' + c('warn') + '</b> هشدار · <b class="sev-info">' + c('info') + '</b> اطلاع · ' + lastRun.waived + ' معافیت';
+    lastReport = EFLCheck.report(EFL.files, lastRun);
+    $('#dlreport').disabled = $('#dlbase').disabled = false;
+    drawResults();
+  };
+  $('#fsev').onchange = drawResults; $('#ffile').onchange = drawResults;
+  $('#dlreport').onclick = () => download('check-report.md', lastReport);
+  /* زیرمجموعهٔ CMUdict (D-025): کلمه‌های واژگان، [[pron:word|…]] و pronTests؛ فایل کامل فقط در مرورگر خوانده می‌شود */
+  function cmuNeeded() {
+    const W = new Set();
+    Object.values(EFL.files).forEach(f => (function w(o) {
+      if (typeof o === 'string') { o.replace(/`[^`]*`/g, '').replace(/\[\[pron:([^|\]]+)\|/g, (_, x) => { W.add(x.toLowerCase()); return ''; }); return; }
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) { o.forEach(w); return; }
+      if (typeof o.id === 'string' && /^V\./.test(o.id) && o.en) o.en.toLowerCase().split(/[^a-z']+/).forEach(x => x && W.add(x));
+      if (o.arpa && o.word) W.add(o.word.toLowerCase());
+      Object.values(o).forEach(w);
+    })(f));
+    return W;
+  }
+  $('#cmubtn').onclick = () => $('#cmufile').click();
+  $('#cmufile').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const need = cmuNeeded(), out = {};
+      rd.result.split('\n').forEach(line => {
+        line = line.split('#')[0].trim(); if (!line) return;
+        const sp = line.split(/\s+/), w = sp[0].replace(/\(\d+\)$/, '').toLowerCase();
+        if (need.has(w)) (out[w] = out[w] || []).push(sp.slice(1).join(' '));
+      });
+      const sorted = {}; Object.keys(out).sort().forEach(k => sorted[k] = out[k]);
+      const lic = EFL.cmuLicense || '';
+      const head = '/* cmudict-subset.js — زیرمجموعهٔ CMUdict برای وارسی تلفظ (P.CMU.01). ساختهٔ build.html از روی cmudict.dict؛ دستی ویرایش نشود.\n * Source: https://github.com/cmusphinx/cmudict — license reproduced in full below, as its condition 1 requires.\n *\n' + lic.split('\n').map(l => l ? ' * ' + l.replace('*/', '* /') : ' *').join('\n') + '\n */\n';
+      const body = 'window.EFL = window.EFL || {};\nEFL.cmuLicense = ' + JSON.stringify(lic) + ';\nEFL.cmu = ' + JSON.stringify(sorted).replace(/\],"/g, '],\n"') + ';\n';
+      download('cmudict-subset.js', head + body, 'text/javascript');
+      const miss = [...need].filter(w => !out[w]);
+      alert(Object.keys(out).length + ' کلمه از ' + need.size + ' پیدا شد' + (miss.length ? '؛ پیدا نشد: ' + miss.slice(0, 20).join('، ') : '') + '. فایل را جای data/cmudict-subset.js بگذار.');
+    };
+    rd.readAsText(file);
+    e.target.value = '';
+  };
+  $('#dlbase').onclick = () => download('ids-baseline.js', '/* ids-baseline.js — Idهای منتشرشده؛ هیچ‌کدام نباید حذف یا تغییر کند (C.ID.01). */\nwindow.EFL = window.EFL || {};\nEFL.baseline = ' + JSON.stringify(EFLCheck.ids(EFL.files)) + ';\n/* Idهای بازنشسته (C.ID.01) */\nEFL.retired = ' + JSON.stringify(EFL.retired || [], null, 2) + ';\n', 'text/javascript');
+})();
+</script>
+</body>
+</html>
