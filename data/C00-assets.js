@@ -9,7 +9,7 @@ EFL.files['C00A'] = {
   id: 'C00A',
   kind: 'assets',
   file: 'C00-assets',
-  version: '1.2.1',
+  version: '1.3.0',
   updated: '2026-10-07',
   title: { fa: 'نشان‌ها و تصویرها', en: 'Marks & Images' },
   audienceNote: 'سند کاری برای نویسنده و ویراستار، نه برای فراگیر',
@@ -26,6 +26,9 @@ EFL.files['C00A'] = {
     { id: 'line', hex: '#D3DCDB', title: { fa: 'خط', en: 'Rule' }, use: 'خط جدول و خط جداکنندهٔ افقی', where: ['Word', 'وب'] },
     { id: 'G', hex: '#1F6F8B', title: { fa: 'سری گرامر', en: 'Grammar Series' }, use: 'نشان سری G و خانهٔ جاری نوار پیشرفت در جزوه‌های گرامر؛ عمداً همان رنگ شاخص است', where: ['Word', 'وب', 'SVG'] },
     { id: 'P', hex: '#8A4B9B', title: { fa: 'سری تلفظ', en: 'Pronunciation Series' }, use: 'نشان سری P و خانهٔ جاری نوار پیشرفت در جزوه‌های تلفظ', where: ['Word', 'وب', 'SVG'] },
+    { id: 'cover.G', hex: '#1FA3A0', title: { fa: 'جلد گرامر', en: 'Grammar Cover' }, use: 'نوار رنگی جلد و خط زیر سربرگ صفحه‌های جزوه‌های گرامر در PDF و Word؛ همان سبز-آبی نشان', where: ['Word', 'PDF'] },
+    { id: 'cover.P', hex: '#1D2B45', title: { fa: 'جلد تلفظ', en: 'Pronunciation Cover' }, use: 'نوار رنگی جلد و خط زیر سربرگ صفحه‌های جزوه‌های تلفظ در PDF و Word؛ همان سرمه‌ای نشان', where: ['Word', 'PDF'] },
+    { id: 'cover.P.accent', hex: '#C9A227', title: { fa: 'طلایی جلد تلفظ', en: 'Pronunciation Cover Gold' }, use: 'نوار باریک طلایی جلد تلفظ، کنار سرمه‌ای', where: ['Word', 'PDF'] },
     { id: 'done', hex: '#9DBFCB', title: { fa: 'تمام‌شده', en: 'Done' }, use: 'جزوه‌های پشت سر در نوار پیشرفت', where: ['Word', 'وب'] },
     { id: 'future', hex: '#E4EAE9', title: { fa: 'جلوتر (زمینه)', en: 'Ahead (fill)' }, use: 'زمینهٔ خانه‌های جلوتر در نسخهٔ تصویری وب؛ برای متن روی کاغذ سفید بسیار کم‌رنگ است — به جایش `progress.future`', where: ['وب'] }
   ],
@@ -37,8 +40,7 @@ EFL.files['C00A'] = {
     { id: 'future', glyph: '░░░░░', hex: '#B8C4C3', title: { fa: 'جلوتر', en: 'Ahead' }, bold: false, note: 'کمی تیره‌تر از `future` تا روی کاغذ سفید خوانا بماند' }
   ],
   fonts: [
-    { id: 'fa', family: 'Vazirmatn', use: 'همهٔ متن فارسی و انگلیسی جزوه در Word و Kelk؛ در وب برای فارسی', where: ['Word', 'Kelk', 'وب'], note: 'روی سیستم نویسنده نصب است؛ Tahoma نه' },
-    { id: 'faAlt', family: 'Sahel', use: 'قلم دوم فایل‌های Word و PDF ساختهٔ Kelk، کنار وزیرمتن', where: ['Word', 'Kelk'], note: 'هر دو قلم کار زنده‌یاد صابر راستی‌کردار؛ برای فراگیر در `docs/downloads/` بازتوزیع می‌شوند' },
+    { id: 'fa', family: 'Vazirmatn', use: 'همهٔ متن فارسی و انگلیسی جزوه در PDF و Word ساختهٔ Kelk (قلم پیش‌فرض Kelk)؛ در وب برای فارسی', where: ['Word', 'PDF', 'Kelk', 'وب'], note: 'در PDF و Word جاسازی می‌شود، پس نصبش لازم نیست؛ Tahoma نه' },
     { id: 'en', family: 'Source Serif 4', use: 'متن انگلیسی در صفحهٔ وب', where: ['وب'], note: 'زیرمجموعهٔ خودمیزبان' },
     { id: 'mono', family: 'JetBrains Mono', use: 'پرامپت‌ها، کد و Idها در صفحهٔ وب', where: ['وب'], note: 'زیرمجموعهٔ خودمیزبان' }
   ],
