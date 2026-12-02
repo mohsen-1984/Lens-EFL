@@ -14,7 +14,7 @@ async function open(url, { label = 'lens' } = {}) {
     '--user-data-dir=/tmp/' + label + '-' + port, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const started = new Promise((_, rej) => chrome.on('error', e => rej(new Error('cannot start Chrome: ' + e.message))));
   let targets;
-  for (let i = 0; i < 50 && !targets; i++) { await Promise.race([sleep(200), started]); targets = await getJson('http://127.0.0.1:' + port + '/json').catch(() => null); }
+  for (let i = 0; i < 150 && !targets; i++) { await Promise.race([sleep(200), started]); targets = await getJson('http://127.0.0.1:' + port + '/json').catch(() => null); }
   const page = targets && targets.find(t => t.type === 'page');
   if (!page) { chrome.kill(); throw new Error('no Chrome page'); }
   const ws = new WebSocket(page.webSocketDebuggerUrl);
