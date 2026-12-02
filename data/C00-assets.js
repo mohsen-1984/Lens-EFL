@@ -9,7 +9,7 @@ EFL.files['C00A'] = {
   id: 'C00A',
   kind: 'assets',
   file: 'C00-assets',
-  version: '1.3.0',
+  version: '1.4.0',
   updated: '2026-10-07',
   title: { fa: 'نشان‌ها و تصویرها', en: 'Marks & Images' },
   audienceNote: 'سند کاری برای نویسنده و ویراستار، نه برای فراگیر',
@@ -26,12 +26,20 @@ EFL.files['C00A'] = {
     { id: 'line', hex: '#D3DCDB', title: { fa: 'خط', en: 'Rule' }, use: 'خط جدول و خط جداکنندهٔ افقی', where: ['Word', 'وب'] },
     { id: 'G', hex: '#1F6F8B', title: { fa: 'سری گرامر', en: 'Grammar Series' }, use: 'نشان سری G و خانهٔ جاری نوار پیشرفت در جزوه‌های گرامر؛ عمداً همان رنگ شاخص است', where: ['Word', 'وب', 'SVG'] },
     { id: 'P', hex: '#8A4B9B', title: { fa: 'سری تلفظ', en: 'Pronunciation Series' }, use: 'نشان سری P و خانهٔ جاری نوار پیشرفت در جزوه‌های تلفظ', where: ['Word', 'وب', 'SVG'] },
-    { id: 'cover.G', hex: '#1FA3A0', title: { fa: 'جلد گرامر', en: 'Grammar Cover' }, use: 'نوار رنگی جلد و خط زیر سربرگ صفحه‌های جزوه‌های گرامر در PDF و Word؛ همان سبز-آبی نشان', where: ['Word', 'PDF'] },
-    { id: 'cover.P', hex: '#1D2B45', title: { fa: 'جلد تلفظ', en: 'Pronunciation Cover' }, use: 'نوار رنگی جلد و خط زیر سربرگ صفحه‌های جزوه‌های تلفظ در PDF و Word؛ همان سرمه‌ای نشان', where: ['Word', 'PDF'] },
-    { id: 'cover.P.accent', hex: '#C9A227', title: { fa: 'طلایی جلد تلفظ', en: 'Pronunciation Cover Gold' }, use: 'نوار باریک طلایی جلد تلفظ، کنار سرمه‌ای', where: ['Word', 'PDF'] },
     { id: 'done', hex: '#9DBFCB', title: { fa: 'تمام‌شده', en: 'Done' }, use: 'جزوه‌های پشت سر در نوار پیشرفت', where: ['Word', 'وب'] },
     { id: 'future', hex: '#E4EAE9', title: { fa: 'جلوتر (زمینه)', en: 'Ahead (fill)' }, use: 'زمینهٔ خانه‌های جلوتر در نسخهٔ تصویری وب؛ برای متن روی کاغذ سفید بسیار کم‌رنگ است — به جایش `progress.future`', where: ['وب'] }
   ],
+  coverIntro: 'رنگ‌های جلد هر جزوه و سربرگ صفحه‌های PDF و Word (D-038). خنثی‌ها برای هر دو سری؛ هر سری یک خانواده: `dark` خانهٔ شماره و جزوهٔ جاری در نوار جزوه‌ها، `hero` خانهٔ عنوان، `accent` نام لاتین، شعار، خط کنار نسخه، رایانامه و خط زیر سربرگ صفحه‌ها، `light` جزوه‌های پشت سر، و `steps` خط بالای هر پنج جزوه به ترتیب.',
+  cover: {
+    fit: { titleFaChars: 22, titleFaSmall: '26pt' },   // a Persian title longer than this many characters is set smaller, so the cover keeps to one page
+    neutral: { ink: '#1D2B45', slate: '#3C4A63', muted: '#7A8496', rule: '#D5DAE1', panel: '#F5F7F9', paper: '#FFFFFF' },
+    series: {
+      G: { dark: '#136F6D', hero: '#1FA3A0', accent: '#137A78', light: '#E6F6F5', number: '#FFFFFF', title: '#FFFFFF', soft: '#E6F6F5', current: '#FFFFFF',
+           steps: ['#A8DEDB', '#6CC6C2', '#1FA3A0', '#168684', '#0E6664'] },
+      P: { dark: '#1D2B45', hero: '#F2B13C', accent: '#B5760F', light: '#FBEFD3', number: '#F2B13C', title: '#1D2B45', soft: '#4A3A12', current: '#F2B13C',
+           steps: ['#F8DA93', '#F2B13C', '#D9922A', '#B5760F', '#8A5709'] }
+    }
+  },
   progressIntro: 'نوار پیشرفت در Markdown فقط نویسه است و بدون رنگ هم خواناست: سه وضعیت با سه نویسهٔ متفاوت و نشانه‌های ✓ و ◀ از هم جدا می‌شوند. رنگ متن این نویسه‌ها پس از تبدیل اعمال می‌شود.',
   progress: [
     { id: 'done', glyph: '█████ ✓', hex: '#9DBFCB', title: { fa: 'تمام‌شده', en: 'Done' }, bold: false },

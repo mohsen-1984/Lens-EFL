@@ -11,7 +11,7 @@
  * (or CHROME=path) and Node 22+. Writes <out>/<handbook>.{md,pdf,docx}; the zips are made by the workflow.
  */
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { EFL, EFLRender, reg, root } = require('./load.js');
 const { open, sleep } = require('./cdp.js');
 
@@ -69,9 +69,26 @@ async function main() {
           ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (toasts.length ? ' · ' + toasts.map(t => t.text).join(' | ') : ''));
       }
     }
+    failed += coverOnOnePage();
     if (page.errors.length) { console.log('page errors:\n  ' + page.errors.join('\n  ')); failed++; }
     return failed ? 1 : 0;
   } finally { page.close(); }
+}
+
+/** Each PDF's cover keeps to its first page (C.COV.04): the cover's last line — the contact address — is on page 1 and
+    not on page 2. Needs pdftotext (poppler-utils); skipped with a note where it is missing. */
+function coverOnOnePage() {
+  const mail = EFL.files.C00.cover.contact.email, text = (f, n) => cp.execFileSync('pdftotext', ['-f', n, '-l', n, f, '-'], { encoding: 'utf8' });
+  try { cp.execFileSync('pdftotext', ['-v'], { stdio: 'ignore' }); } catch (e) { console.log('note: no pdftotext, the one-page cover check is skipped'); return 0; }
+  let bad = 0;
+  for (const hb of handbooks) {
+    const f = path.join(outDir, hb.out.replace(/\.md$/, '.pdf'));
+    if (!fs.existsSync(f)) continue;
+    const ok = text(f, '1').includes(mail) && !text(f, '2').includes(mail);
+    if (!ok) { console.log('FAIL ' + path.basename(f) + ': the cover runs past its first page'); bad++; }
+  }
+  if (!bad) console.log('ok   every cover keeps to one page');
+  return bad;
 }
 
 /** The file is what it says it is: a PDF's header; a DOCX's zip with the document and Kelk's embedded fonts. */

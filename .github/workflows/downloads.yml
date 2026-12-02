@@ -38,6 +38,8 @@ jobs:
           echo "$sum  /tmp/kelk.zip" | sha256sum -c -
           mkdir -p /tmp/kelk && unzip -q /tmp/kelk.zip -d /tmp/kelk
           echo "KELK=$(dirname "$(find /tmp/kelk -maxdepth 2 -name index.html | head -1)")" >> "$GITHUB_ENV"
+      - name: pdftotext, for the one-page cover check
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - name: Ten handbooks as Markdown, PDF and DOCX
         run: node tools/downloads.js --kelk "$KELK" --out dist
       - name: One zip per format
