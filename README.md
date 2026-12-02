@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/brand/lens-efl-mark.svg" width="72" alt="Lens EFL"></p>
+<p align="center"><img src="assets/brand/lens-efl-mark.svg" width="72" alt="Lens EFL"></p>
 
 <h1 align="center">لنز — Lens EFL</h1>
 
@@ -28,13 +28,13 @@
 
 ## دریافت و استفاده — Get Started
 
-صفحهٔ معرفی پروژه `docs/index.html` است و با GitHub Pages منتشر می‌شود: جزوه‌ها، مسیر هم‌قدم، و دریافت هر جزوه یا همهٔ جزوه‌ها با هم در سه قالب Markdown, PDF و Word.
+صفحهٔ معرفی پروژه `index.html` است و با GitHub Pages منتشر می‌شود: جزوه‌ها، مسیر هم‌قدم، و دریافت هر جزوه یا همهٔ جزوه‌ها با هم در سه قالب Markdown, PDF و Word.
 
 **فراگیر.** از جزوهٔ گرامر 1 شروع کن، بعد به ترتیب جزوه‌های 2 تا 5. جزوهٔ تلفظ 1 را کنار جزوهٔ گرامر 1 بخوان؛ از آن به بعد هر جزوهٔ تلفظ کنار جزوهٔ گرامر همتایش می‌آید: یک درس گرامر، بعد یک درس تلفظ. پرامپت مادر جزوهٔ 1 را یک‌بار در دستیار هوش مصنوعی‌ات ثابت کن.
 
 **معلم.** دام‌های کددار (`G-01`, `P-03`) را برای بازخورد روی برگهٔ شاگرد به کار ببرید؛ پنج نوع تفاوت، «چرا»ی هر خطا را توضیح می‌دهد. محتوا با مجوز آزاد است: چاپ، کپی و بومی‌سازی با ذکر منبع.
 
-**قلم‌ها.** فایل‌های Word با وزیرمتن و ساحل چیده شده‌اند، هر دو کار زنده‌یاد صابر راستی‌کردار ([rastikerdar.github.io](https://rastikerdar.github.io/))؛ هر دو در `docs/downloads/` با مجوز خودشان بازتوزیع می‌شوند.
+**قلم‌ها.** فایل‌های Word با وزیرمتن و ساحل چیده شده‌اند، هر دو کار زنده‌یاد صابر راستی‌کردار ([rastikerdar.github.io](https://rastikerdar.github.io/))؛ هر دو در `downloads/` با مجوز خودشان بازتوزیع می‌شوند.
 
 **PDF و Word** با [کلک — Kelk](https://mohsen-1984.github.io/kelk/) از همین Markdown ساخته می‌شوند.
 
@@ -42,16 +42,16 @@
 
 هیچ فایل Markdown را دستی ویرایش نکن؛ همه از داده ساخته می‌شوند.
 
-1. داده را فقط در `docs/data/` ویرایش کن.
-2. `docs/build.html` را در مرورگر باز کن (آفلاین، بدون نصب) و زبانهٔ «وارسی» را اجرا کن؛ صفر خطا و صفر هشدار شرط هر تغییر است.
-3. Markdown را از زبانهٔ «ساخت» بگیر و در `docs/out/` بگذار.
+1. داده را فقط در `data/` ویرایش کن.
+2. `build.html` را در مرورگر باز کن (آفلاین، بدون نصب) و زبانهٔ «وارسی» را اجرا کن؛ صفر خطا و صفر هشدار شرط هر تغییر است.
+3. Markdown را از زبانهٔ «ساخت» بگیر و در `out/` بگذار.
 
 همان renderer و checker با Node هم اجرا می‌شوند و GitHub Actions هر push را با آن‌ها می‌سنجد:
 
 ```
 node tools/check.js            # وارسی؛ با هر خطا یا هشدار شکست می‌خورد
-node tools/render.js           # ساخت docs/out
-node tools/render.js --verify  # آیا docs/out با داده یکی است؟
+node tools/render.js           # ساخت out/
+node tools/render.js --verify  # آیا out/ با داده یکی است؟
 ```
 
 جزئیات بیشتر در `CONTRIBUTING.md`.
@@ -59,20 +59,20 @@ node tools/render.js --verify  # آیا docs/out با داده یکی است؟
 ## ساختار — Structure
 
 ```
-lens-efl/
+lens-efl/              ریشهٔ GitHub Pages (main، پوشهٔ /)
 ├── README.md · CHANGELOG.md · DECISIONS.md · CONTRIBUTING.md
 ├── LICENSE            مجوز کد (MIT)
 ├── LICENSE-CONTENT.md مجوز محتوا (CC BY-SA 4.0)
 ├── THIRD_PARTY.md     قلم‌ها، نمادها و واژه‌نامهٔ تلفظ
-├── tools/             اجرای build با Node: check.js, render.js
-├── .github/workflows/ وارسی خودکار
-└── docs/              ریشهٔ GitHub Pages
-    ├── index.html     صفحهٔ معرفی و دریافت
-    ├── build.html     ساخت Markdown و وارسی خودکار
-    ├── brand/         نشان: روشن، تیره، favicon
-    ├── data/          تنها منبع محتوا، به‌علاوهٔ زیرمجموعهٔ CMUdict
-    ├── out/           جزوه‌ها و سندهای قاعدهٔ ساخته‌شده
-    └── downloads/     zip سه قالب، PDF و Word تک‌جزوه، zip قلم‌ها
+├── index.html         صفحهٔ معرفی و دریافت
+├── build.html         ساخت Markdown و وارسی خودکار در مرورگر
+├── lib/               renderer و checker، مشترک میان build.html، Node و خوانندهٔ وب آینده
+├── data/              تنها منبع محتوا، به‌علاوهٔ زیرمجموعهٔ CMUdict
+├── out/               جزوه‌ها و سندهای قاعدهٔ ساخته‌شده
+├── assets/brand/      نشان: روشن، تیره، favicon
+├── downloads/         zip سه قالب، PDF و Word تک‌جزوه، zip قلم‌ها
+├── tools/             اجرای build با Node: check.js, render.js, headless-build.js
+└── .github/workflows/ وارسی خودکار
 ```
 
 `registry.js` سه نوع رکورد دارد:
@@ -83,14 +83,14 @@ lens-efl/
 | قواعد سری — Series Conventions | `G00`, `P00` | آنچه مختص یک سری است |
 | کاتالوگ — Catalog | سری ← جزوه ← درس | Id، شماره، سطح، پلهٔ نردبان، نقش‌ها و مبحث‌های مارپیچ هر درس |
 
-مشخصات کامل (spec) همان سندهای قاعدهٔ ساخته‌شده در `docs/out/` است: `C00-core.md`, `C00-schema.md`, `C00-assets.md`, `G00-conventions.md` و `P00-conventions.md`. چرایی تصمیم‌ها در `DECISIONS.md` ثبت می‌شود.
+مشخصات کامل (spec) همان سندهای قاعدهٔ ساخته‌شده در `out/` است: `C00-core.md`, `C00-schema.md`, `C00-assets.md`, `G00-conventions.md` و `P00-conventions.md`. چرایی تصمیم‌ها در `DECISIONS.md` ثبت می‌شود.
 
 ## مجوز — License
 
 - **محتوا** (داده، جزوه‌ها، نشان): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fa)، در `LICENSE-CONTENT.md`. آزاد برای کپی، چاپ، ترجمه و بومی‌سازی، حتی در کلاس پولی، با ذکر منبع و همان مجوز.
-- **کد** (`build.html`, `tools/`, `index.html`): MIT، در `LICENSE`.
+- **کد** (`build.html`, `lib/`, `tools/`, `index.html`): MIT، در `LICENSE`.
 - **قلم‌ها، نمادها و CMUdict**: مجوز خودشان، در `THIRD_PARTY.md`.
 
 ## نسخه — Release
 
-نسخهٔ فعلی **1.0** (2026-10-15). شمارهٔ نسخه در `release` فایل `docs/data/registry.js` است و در سربرگ هر جزوه، نام zipها و صفحهٔ معرفی دیده می‌شود. تاریخچه در `CHANGELOG.md`.
+نسخهٔ فعلی **1.0** (2026-10-15). شمارهٔ نسخه در `release` فایل `data/registry.js` است و در سربرگ هر جزوه، نام zipها و صفحهٔ معرفی دیده می‌شود. تاریخچه در `CHANGELOG.md`.

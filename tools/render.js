@@ -1,9 +1,9 @@
-// node tools/render.js [outDir] — writes every ready file's Markdown (default docs/out).
-// With --verify, writes nothing and exits 1 if docs/out differs from the data.
+// node tools/render.js [outDir] — writes every ready file's Markdown (default out/).
+// With --verify, writes nothing and exits 1 if out/ differs from the data.
 const fs = require('fs'), path = require('path');
-const { EFL, EFLRender, reg, docs } = require('./load.js');
+const { EFL, EFLRender, reg, root } = require('./load.js');
 const verify = process.argv.includes('--verify');
-const out = process.argv.slice(2).find(a => !a.startsWith('--')) || path.join(docs, 'out');
+const out = process.argv.slice(2).find(a => !a.startsWith('--')) || path.join(root, 'out');
 let stale = 0;
 reg.files.filter(f => f.status === 'ready' && f.loaded && f.out).forEach(f => {
   const r = EFLRender.render(EFL.files, f), fp = path.join(out, f.out);
