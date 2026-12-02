@@ -51,8 +51,10 @@ and check in the browser), `lib/` (renderer and checker: browser and Node), `dat
 9. **Keep each round trip small.** Open only the files and parts a step needs; search before reading; report results
    in a few lines.
 10. **What this environment cannot do** (the assistant's proxy): push to `main`, create releases or tags, change
-    repository settings (Pages, About). Create pull requests with `gh api repos/mohsen-1984/Lens-EFL/pulls --input
-    pr.json`.
+    repository settings (Pages, About), read Actions settings. Create pull requests with `gh api
+    repos/mohsen-1984/Lens-EFL/pulls --input pr.json`. A pull request opened that way starts no `pull_request`
+    workflow run, so the workflows also run on every push to a branch; read results with `gh api
+    repos/mohsen-1984/Lens-EFL/commits/<sha>/check-runs`.
 
 ## Versions
 
