@@ -1,17 +1,20 @@
 # The downloads: each handbook as Markdown, PDF and DOCX, plus one zip per format, made by Kelk (pinned in
-# tools/kelk.json) in headless Chrome. On a branch push, a pull request or by hand: an artifact to look at (pull
-# requests opened through the assistant's proxy start no pull_request run, hence the push). On a published release:
-# attached to that release, after checking that its tag is v + release in data/registry.js.
+# tools/kelk.json) in headless Chrome. On a branch push or by hand: an artifact to look at. On a published release,
+# or by hand with a tag (Actions → downloads → Run workflow → tag, e.g. v1.0.0): built from that tag and attached to
+# its release, after checking that the tag is v + release in data/registry.js.
 name: downloads
 on:
   push:
     branches-ignore: [main]
     paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
-  pull_request:
-    paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'A published release to attach the files to (e.g. v1.0.0); empty: an artifact only'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -21,17 +24,21 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: The release number
         run: |
           echo "REL=$(grep -oP '"release": "\K[^"]+' data/registry.js)" >> "$GITHUB_ENV"
-      - name: On a release, its tag is v + release in data/registry.js
-        if: github.event_name == 'release'
+      - name: The release to attach to, if any; its tag is v + release in data/registry.js
+        env:
+          TAG: ${{ github.event_name == 'release' && github.ref_name || inputs.tag }}
         run: |
-          if [ "$GITHUB_REF_NAME" != "v$REL" ]; then
-            echo "::error::the tag $GITHUB_REF_NAME is not v$REL (release in data/registry.js); nothing is attached"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          if [ -n "$TAG" ] && [ "$TAG" != "v$REL" ]; then
+            echo "::error::the tag $TAG is not v$REL (release in data/registry.js); nothing is attached"
             exit 1
           fi
       - name: Kelk at the pinned version, its checksum checked
@@ -52,13 +59,13 @@ jobs:
           for k in md pdf docx; do zip -q -X "lens-efl-$REL-$k.zip" ./*."$k"; done
           ls -l
       - name: The files, for a look (Summary → Artifacts → downloads)
-        if: github.event_name != 'release'
+        if: env.TAG == ''
         uses: actions/upload-artifact@v4
         with:
           name: downloads
           path: dist/
       - name: Attach to the release
-        if: github.event_name == 'release'
+        if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"

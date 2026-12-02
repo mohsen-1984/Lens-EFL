@@ -1,9 +1,8 @@
 name: check
-# Every push to any branch (pull requests opened through the assistant's proxy start no pull_request run) and
-# every pull request.
+# Every push to any branch; a pull request shows the run of its branch's last push (one run per push, no
+# duplicate pull_request run).
 on:
   push:
-  pull_request:
 permissions:
   contents: read
 jobs:
