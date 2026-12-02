@@ -1,7 +1,8 @@
 name: check
+# Every push to any branch (pull requests opened through the assistant's proxy start no pull_request run) and
+# every pull request.
 on:
   push:
-    branches: [main]
   pull_request:
 permissions:
   contents: read
