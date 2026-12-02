@@ -1,0 +1,63 @@
+# Releasing Lens EFL — checklist
+
+Go through it top to bottom for every release (x.y.z). A step that does not apply is ticked with a word why.
+Sections 1–4 go into the release's pull request; section 5 is the owner's, click by click.
+
+## 1. Version
+
+- [ ] `data/registry.js` → `release: 'x.y.z'` and `updated: 'YYYY-MM-DD'` (the day the release is published).
+- [ ] `node tools/check-version.js` — it lists every other place that must say the same and fails until they do.
+- [ ] MAJOR if any record Id was removed or reused, or saved progress can no longer be read (`CLAUDE.md`, Versions).
+
+## 2. Content and generated files
+
+- [ ] `node tools/check.js` — 0 errors, 0 warnings; the waivers it reports are the ones intended.
+- [ ] `node tools/render.js` then `node tools/render.js --verify`.
+- [ ] `node tools/headless-build.js`.
+- [ ] The downloads artifact of the release PR opened by eye: one PDF and one DOCX per series at least, cover and
+      first body page.
+
+## 3. Words
+
+- [ ] `CHANGELOG.md`: `## x.y.z — YYYY-MM-DD`; concise notes (what a learner or teacher notices first, then Site,
+      Downloads, Tooling), not a work log.
+- [ ] `README.md`: what the series holds, the downloads, the version line.
+- [ ] `TODO.md`: done rows out, new findings in, the next version's rows on top.
+- [ ] `DECISIONS.md`: every decision of the version has its D-id.
+- [ ] The release notes below, in the release PR's description, ready to paste.
+
+## 4. Checks
+
+- [ ] A pull request to `main` with every CI check green.
+
+## 5. Publishing (the owner)
+
+**Publish only after the release PR is merged.** Until then `main` and the site still show the old version. The
+assistant asks for publishing in one message of its own, after that merge.
+
+On GitHub's web pages, click by click:
+
+1. **Publish**: the repository's page → **Releases** (right side) → **Draft a new release** → **Choose a tag** → type
+   `vx.y.z` → **Create new tag: vx.y.z on publish**; *Target*: `main` → *Release title*: `Lens EFL x.y.z` → paste
+   the notes → leave *Set as a pre-release* unticked → **Publish release**.
+2. **Wait for the downloads**: **Actions** → the run started by the release (a few minutes). When it is green, the
+   release page lists the handbooks' PDF, DOCX and Markdown files and the three zips. If it fails because the tag
+   does not match `release` in `data/registry.js`, delete the release and the tag and publish again with the right
+   tag.
+3. **Check the site**: <https://mohsen-1984.github.io/Lens-EFL/> shows the new version, and its download links open
+   the new files.
+4. **Delete the merged branch**: on the merged PR's page → **Delete branch**.
+
+## Release notes format
+
+One sentence on what the release is about; five or so bullets, each a change a learner or teacher notices
+(«Fixed: …» for fixes); a bullet *Known limitations* when there are some; then:
+
+```text
+Use it:
+
+- Online: https://mohsen-1984.github.io/Lens-EFL/
+- Downloads: the files below — each handbook as PDF, Word (DOCX) and Markdown, or all ten in one zip per format
+
+Full notes: CHANGELOG.md
+```
