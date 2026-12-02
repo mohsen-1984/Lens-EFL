@@ -19,3 +19,11 @@ jobs:
         run: node tools/render.js --verify
       - name: build.html in headless Chrome, from file://, gives the same Markdown
         run: node tools/headless-build.js
+      - name: The release number is the same everywhere
+        run: node tools/check-version.js
+      - name: The handbooks' Markdown, for a look (Summary → Artifacts → markdown)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: markdown
+          path: out/*.md

@@ -8,8 +8,8 @@
 window.EFL = window.EFL || {};
 EFL.files = EFL.files || {};
 EFL.registry = {
- "release": "1.0",
- "version": "2.7.0",
+ "release": "1.0.0",
+ "version": "2.7.1",
  "updated": "2026-10-15",
  "bible": [
   {
