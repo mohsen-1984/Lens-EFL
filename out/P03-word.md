@@ -1,3 +1,100 @@
+<table style="width:100%; border-bottom:1pt solid #D5DAE1;">
+<tr>
+<td style="width:14%; text-align:right; vertical-align:middle; padding:0 0 14pt 0;">
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cGF0aCBkPSJNMjQgMTUuMkExMSAxMSAwIDAgMSAyNCAzMS4zQTExIDExIDAgMCAxIDI0IDE1LjJaIiBmaWxsPSIjMUZBM0EwIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQyQjQ1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9zdmc+Cg==" width="76" alt="Lens EFL"></p>
+</td>
+<td style="width:36%; text-align:right; vertical-align:middle; padding:0 8pt 14pt 0;">
+<p style="font-size:34pt; font-weight:bold; color:#1D2B45;">لنز</p>
+</td>
+<td style="width:50%; text-align:left; vertical-align:middle; padding:0 0 14pt 0;">
+<p style="font-size:16pt; font-weight:bold; color:#B5760F;">Lens EFL</p>
+<p style="font-size:8pt; color:#7A8496;">EFL = English as a Foreign Language</p>
+<p style="font-size:8pt; color:#7A8496;">انگلیسی به‌عنوان زبان خارجی</p>
+</td>
+</tr>
+</table>
+
+<table style="width:100%;">
+<tr>
+<td style="text-align:center; padding:30pt 0 30pt 0;">
+<p style="font-size:27pt; font-weight:bold; color:#1D2B45;">انگلیسی از دریچهٔ فارسی</p>
+<p style="font-size:14pt; color:#3C4A63;">English through the Lens of Persian</p>
+<p style="font-size:11pt; color:#B5760F;">زبانِ تازه را با زبانی که بلدی بشناس</p>
+<p style="font-size:9.5pt; font-style:italic; color:#7A8496;">Make sense of a new language through the one you already speak.</p>
+</td>
+</tr>
+</table>
+
+<table style="width:100%;">
+<tr>
+<td style="width:28%; text-align:center; vertical-align:middle; background-color:#1D2B45; padding:14pt;">
+<p style="font-size:110pt; font-weight:bold; color:#F2B13C;">3</p>
+</td>
+<td style="width:72%; text-align:right; vertical-align:middle; background-color:#F2B13C; padding:36pt 24pt;">
+<p style="font-size:11pt; font-weight:bold; color:#4A3A12;">جزوهٔ تلفظ 3</p>
+<p style="font-size:32pt; font-weight:bold; color:#1D2B45;">کلمه: املا، هجا و تکیه</p>
+<p style="font-size:16pt; font-weight:bold; color:#1D2B45;">The Word: Spelling, Syllable &amp; Stress</p>
+<p style="font-size:9pt; color:#4A3A12;">Pronunciation Handbook 3 · CEFR A1–A2</p>
+</td>
+</tr>
+</table>
+
+<table style="width:100%;">
+<tr>
+<td style="width:20%; text-align:center; vertical-align:top; padding:9pt 4pt; background-color:#FBEFD3; border-top:5pt solid #F8DA93;">
+<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">جزوهٔ 1</p>
+<p style="font-size:7.5pt; color:#3C4A63;">مبانی صدا و نقشهٔ راه</p>
+</td>
+<td style="width:20%; text-align:center; vertical-align:top; padding:9pt 4pt; background-color:#FBEFD3; border-top:5pt solid #F2B13C;">
+<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">جزوهٔ 2</p>
+<p style="font-size:7.5pt; color:#3C4A63;">صداهای انگلیسی</p>
+</td>
+<td style="width:20%; text-align:center; vertical-align:top; padding:9pt 4pt; background-color:#1D2B45; border-top:5pt solid #D9922A; border-bottom:3pt solid #D9922A;">
+<p style="font-size:10pt; font-weight:bold; color:#F2B13C;">جزوهٔ 3</p>
+<p style="font-size:8pt; font-weight:bold; color:#F2B13C;">کلمه: املا، هجا و تکیه</p>
+</td>
+<td style="width:20%; text-align:center; vertical-align:top; padding:9pt 4pt; background-color:#FFFFFF; border-top:5pt solid #B5760F; border-bottom:1pt dashed #D5DAE1; border-left:1pt dashed #D5DAE1; border-right:1pt dashed #D5DAE1;">
+<p style="font-size:9pt; color:#7A8496;">جزوهٔ 4</p>
+<p style="font-size:7.5pt; color:#7A8496;">جمله: ریتم و آهنگ</p>
+</td>
+<td style="width:20%; text-align:center; vertical-align:top; padding:9pt 4pt; background-color:#FFFFFF; border-top:5pt solid #8A5709; border-bottom:1pt dashed #D5DAE1; border-left:1pt dashed #D5DAE1; border-right:1pt dashed #D5DAE1;">
+<p style="font-size:9pt; color:#7A8496;">جزوهٔ 5</p>
+<p style="font-size:7.5pt; color:#7A8496;">گفتار پیوسته و راه پیش رو</p>
+</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align:center; padding:8pt 0 18pt 0;">
+<p style="font-size:8.5pt; color:#7A8496;">جزوهٔ 3 از 5</p>
+<p style="font-size:8pt; color:#7A8496;">Handbook 3 of 5</p>
+</td>
+</tr>
+</table>
+
+<table style="width:100%; border-top:1pt solid #D5DAE1;">
+<tr>
+<td style="text-align:center; padding:20pt 0 22pt 0;">
+<p style="font-size:10pt; font-weight:bold; color:#1D2B45;">مجموعهٔ پنج جزوهٔ خودآموز تلفظ آمریکایی برای نوجوانان فارسی‌زبان</p>
+<p style="font-size:9pt; color:#3C4A63;">A five-handbook self-study American English pronunciation series for Persian-speaking teenagers — A1 entry, B1 pronunciation target</p>
+</td>
+</tr>
+</table>
+
+<table style="width:100%;">
+<tr>
+<td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; border-right:3pt solid #B5760F; padding:12pt 14pt;">
+<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">نسخهٔ 1.0.0</p>
+<p style="font-size:9pt; color:#3C4A63;">23 مهر 1405</p>
+<p style="font-size:8.5pt; color:#7A8496;">October 15, 2026</p>
+</td>
+<td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; padding:12pt 14pt;">
+<p style="font-size:8.5pt; color:#3C4A63;">تماس با پدیدآورنده، از جمله پیشنهاد بازبینی یا بهبود:</p>
+<p style="font-size:9pt; font-weight:bold; color:#B5760F;">mhn.com@gmail.com</p>
+</td>
+</tr>
+</table>
+
+<div style="page-break-after:always"></div>
+
 ![نشان Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cGF0aCBkPSJNMjQgMTUuMkExMSAxMSAwIDAgMSAyNCAzMS4zQTExIDExIDAgMCAxIDI0IDE1LjJaIiBmaWxsPSIjMUZBM0EwIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQyQjQ1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9zdmc+Cg==)
 
 **لنز — Lens EFL**
