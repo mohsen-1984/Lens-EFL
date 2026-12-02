@@ -10,7 +10,7 @@
 
 A five-handbook self-study American English pronunciation series for Persian-speaking teenagers — A1 entry, B1 pronunciation target
 
-*نسخهٔ 1.0 — Release 1.0 (2026-10-15)*
+*نسخهٔ 1.0.0 — Release 1.0.0 (2026-10-15)*
 
 | جزوهٔ 1 | جزوهٔ 2 | جزوهٔ 3 | جزوهٔ 4 | **جزوهٔ 5** |
 |---|---|---|---|---|

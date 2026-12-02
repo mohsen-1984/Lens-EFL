@@ -306,7 +306,7 @@ footer p{margin:.3rem 0}
   'use strict';
   /* Where the files live. Bundle and per-handbook names follow the release number in registry.js. */
   var REPO = 'https://github.com/mohsen-1984/lens-efl';
-  var R = (window.EFL && EFL.registry) || {}, rel = R.release || '1.0';
+  var R = (window.EFL && EFL.registry) || {}, rel = R.release || '';
   var C = (window.EFL && EFL.files && EFL.files.C00) || {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

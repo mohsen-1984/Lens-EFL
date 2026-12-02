@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+/**
+ * The release number has one source, `release` in data/registry.js. This lists every other place that shows it and
+ * fails until they all say the same.
+ *
+ *   node tools/check-version.js
+ */
+'use strict';
+const fs = require('fs'), path = require('path');
+const { EFL, EFLRender, reg, root } = require('./load.js');
+const rel = reg.release;
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const problems = [];
+const expect = (where, ok, what) => { if (!ok) problems.push(where + ': ' + what); };
+
+expect('data/registry.js', /^\d+\.\d+\.\d+$/.test(rel || ''), 'release must be three-part semver (x.y.z), is "' + rel + '"');
+
+// every generated document that carries the release line shows this release
+const line = EFLRender.release();
+for (const f of reg.files.filter(f => f.status === 'ready' && f.loaded && f.out)) {
+  const md = read(path.join('out', f.out));
+  const shown = md.match(/^\*نسخهٔ (\S+) — Release (\S+)/m);
+  if (shown) expect('out/' + f.out, shown[1] === rel && shown[2] === rel && md.includes(line), 'shows ' + shown[1] + ', not ' + rel + ' (run node tools/render.js)');
+}
+
+// README: the series table and the release section
+const readme = read('README.md');
+const inTable = readme.match(/\| نسخهٔ (\S+) \|$/gm) || [];
+expect('README.md', inTable.length >= 2, 'the series table should give the version in both rows');
+inTable.forEach(m => expect('README.md', m === '| نسخهٔ ' + rel + ' |', 'series table says ' + m));
+const current = readme.match(/نسخهٔ فعلی \*\*(\S+)\*\*/);
+expect('README.md', current && current[1] === rel, 'release section says ' + (current ? current[1] : 'nothing'));
+
+// CHANGELOG: the newest section is this release
+const newest = read('CHANGELOG.md').match(/^## (\S+)/m);
+expect('CHANGELOG.md', newest && newest[1] === rel, 'newest section is ' + (newest ? newest[1] : 'missing'));
+
+// index.html reads the release from the registry; no number of its own
+const page = read('index.html');
+expect('index.html', /rel = R\.release \|\| ''/.test(page), 'must take the release from registry.js, with no fallback number');
+
+if (problems.length) { console.log('release ' + rel + ' — not everywhere:\n  ' + problems.join('\n  ')); process.exit(1); }
+console.log('release ' + rel + ' everywhere');
