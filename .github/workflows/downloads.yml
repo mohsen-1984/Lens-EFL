@@ -1,8 +1,12 @@
 # The downloads: each handbook as Markdown, PDF and DOCX, plus one zip per format, made by Kelk (pinned in
-# tools/kelk.json) in headless Chrome. On a pull request and by hand: an artifact to look at. On a published
-# release: attached to that release, after checking that its tag is v + release in data/registry.js.
+# tools/kelk.json) in headless Chrome. On a branch push, a pull request or by hand: an artifact to look at (pull
+# requests opened through the assistant's proxy start no pull_request run, hence the push). On a published release:
+# attached to that release, after checking that its tag is v + release in data/registry.js.
 name: downloads
 on:
+  push:
+    branches-ignore: [main]
+    paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
   pull_request:
     paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
   release:
