@@ -1,0 +1,62 @@
+# The downloads: each handbook as Markdown, PDF and DOCX, plus one zip per format, made by Kelk (pinned in
+# tools/kelk.json) in headless Chrome. On a branch push, a pull request or by hand: an artifact to look at (pull
+# requests opened through the assistant's proxy start no pull_request run, hence the push). On a published release:
+# attached to that release, after checking that its tag is v + release in data/registry.js.
+name: downloads
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
+  pull_request:
+    paths: ['data/**', 'lib/**', 'out/**', 'tools/**', '.github/workflows/downloads.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The release number
+        run: |
+          echo "REL=$(grep -oP '"release": "\K[^"]+' data/registry.js)" >> "$GITHUB_ENV"
+      - name: On a release, its tag is v + release in data/registry.js
+        if: github.event_name == 'release'
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v$REL" ]; then
+            echo "::error::the tag $GITHUB_REF_NAME is not v$REL (release in data/registry.js); nothing is attached"
+            exit 1
+          fi
+      - name: Kelk at the pinned version, its checksum checked
+        run: |
+          url=$(node -p "require('./tools/kelk.json').url")
+          sum=$(node -p "require('./tools/kelk.json').sha256")
+          curl -fsSL -o /tmp/kelk.zip "$url"
+          echo "$sum  /tmp/kelk.zip" | sha256sum -c -
+          mkdir -p /tmp/kelk && unzip -q /tmp/kelk.zip -d /tmp/kelk
+          echo "KELK=$(dirname "$(find /tmp/kelk -maxdepth 2 -name index.html | head -1)")" >> "$GITHUB_ENV"
+      - name: Ten handbooks as Markdown, PDF and DOCX
+        run: node tools/downloads.js --kelk "$KELK" --out dist
+      - name: One zip per format
+        run: |
+          cd dist
+          for k in md pdf docx; do zip -q -X "lens-efl-$REL-$k.zip" ./*."$k"; done
+          ls -l
+      - name: The files, for a look (Summary → Artifacts → downloads)
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloads
+          path: dist/
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber --repo "$GITHUB_REPOSITORY"

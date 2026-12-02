@@ -114,8 +114,6 @@ figcaption{margin-top:1.8rem;min-height:7.5rem}
 .hb-title .en{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
 .hb-meta{font-size:.88rem;color:var(--soft);margin:.25rem 0 .35rem}
 .files{display:flex;gap:.9rem;font-size:.9rem;flex-wrap:wrap}
-.files a.missing{color:var(--soft);text-decoration:none;cursor:default}
-.files a.missing::after{content:" (به‌زودی)";font-size:.8em}
 .rail-label{display:flex;align-items:center;gap:.45rem}
 .rail-label i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;border:2.5px solid var(--ink)}
 .rail-label.p i{background:var(--lens);border-color:var(--lens)}
@@ -139,11 +137,9 @@ figcaption{margin-top:1.8rem;min-height:7.5rem}
 .bundles b{display:block}
 .bundles span{color:var(--soft);font-size:.92rem}
 .bundles a{white-space:nowrap;font-weight:700}
-.bundles a.missing{color:var(--soft);font-weight:500;text-decoration:none}
 .fonts{background:var(--raised);border:1px solid var(--mist);border-radius:14px;padding:1.4rem 1.5rem}
 .fonts h3{margin-bottom:.5rem}
 .fonts p{font-size:.95rem}
-.fonts .pair{display:flex;gap:1.2rem;flex-wrap:wrap;margin:.8rem 0 1rem}
 .fonts .pair a{font-weight:700}
 
 /* soon + make */
@@ -270,9 +266,8 @@ footer p{margin:.3rem 0}
       <ul class="bundles" id="bundles"></ul>
       <aside class="fonts" aria-labelledby="fonts-h">
         <h3 id="fonts-h">قلم‌های جزوه‌ها</h3>
-        <p>فایل‌های Word با دو قلم <b>وزیرمتن</b> و <b>ساحل</b> چیده شده‌اند. اگر این قلم‌ها روی دستگاهت نصب نباشند، Word قلم دیگری جایشان می‌گذارد و صفحه‌ها به هم می‌ریزند. پیش از باز کردن فایل Word هر دو را نصب کن.</p>
-        <div class="pair" id="fontlinks"></div>
-        <p>هر دو قلم کار <a href="https://rastikerdar.github.io/" rel="noopener">زنده‌یاد صابر راستی‌کردار</a> است و همهٔ حقوق و مجوزشان برای او محفوظ است. این فایل‌ها بی‌هیچ تغییری، همراه مجوز خودشان، بازتوزیع شده‌اند.</p>
+        <p>جزوه‌ها با قلم <b>وزیرمتن</b> چیده شده‌اند و قلم در خود فایل‌های PDF و Word هست؛ لازم نیست چیزی نصب کنی.</p>
+        <p>وزیرمتن کار <a href="https://rastikerdar.github.io/" rel="noopener">زنده‌یاد صابر راستی‌کردار</a> است و همهٔ حقوق آن برای او محفوظ است؛ مجوزش <span class="ltr">SIL Open Font License 1.1</span> است.</p>
       </aside>
     </div>
     <p class="path-note">فایل‌های PDF و Word با <a href="https://mohsen-1984.github.io/kelk/" rel="noopener">کلک</a> از همین Markdown ساخته شده‌اند؛ کلک ابزاری رایگان برای تبدیل Markdown فارسی به Word و PDF است.</p>
@@ -286,7 +281,7 @@ footer p{margin:.3rem 0}
       </div>
       <div>
         <h2 id="make-h">سازندگان و ویراستاران</h2>
-        <p>هیچ جزوه‌ای دستی نوشته نمی‌شود. همهٔ محتوا داده است، در پوشهٔ <span class="code">docs/data</span>؛ صفحهٔ سازنده Markdown را از آن می‌سازد و پیش از هر تغییر صدها قاعدهٔ آموزشی را خودکار وارسی می‌کند.</p>
+        <p>هیچ جزوه‌ای دستی نوشته نمی‌شود. همهٔ محتوا داده است، در پوشهٔ <span class="code">data</span>؛ صفحهٔ سازنده Markdown را از آن می‌سازد و پیش از هر تغییر صدها قاعدهٔ آموزشی را خودکار وارسی می‌کند.</p>
         <p><a href="build.html">باز کردن صفحهٔ سازنده</a><span id="repo-link"></span></p>
       </div>
     </div>
@@ -295,7 +290,7 @@ footer p{margin:.3rem 0}
 
   <footer>
     <p id="release"></p>
-    <p>نشان، داده و جزوه‌ها: پروژهٔ لنز. قلم‌ها: وزیرمتن و ساحل از زنده‌یاد صابر راستی‌کردار؛ واژه‌نامهٔ تلفظ <span class="ltr">CMUdict</span> از دانشگاه کارنگی ملون؛ نمادها از <span class="ltr">Lucide</span>.</p>
+    <p>نشان، داده و جزوه‌ها: پروژهٔ لنز. قلم: وزیرمتن از زنده‌یاد صابر راستی‌کردار؛ واژه‌نامهٔ تلفظ <span class="ltr">CMUdict</span> از دانشگاه کارنگی ملون؛ نمادها از <span class="ltr">Lucide</span>.</p>
   </footer>
 </div>
 
@@ -304,8 +299,10 @@ footer p{margin:.3rem 0}
 <script>
 (function () {
   'use strict';
-  /* Where the files live. Bundle and per-handbook names follow the release number in registry.js. */
-  var REPO = 'https://github.com/mohsen-1984/lens-efl';
+  /* Where the files live: the downloads are attached to the GitHub release of this version (built by
+     .github/workflows/downloads.yml), so every name follows the release number in registry.js. */
+  var REPO = 'https://github.com/mohsen-1984/Lens-EFL';
+  var DL = REPO + '/releases/download/v' + (window.EFL && EFL.registry && EFL.registry.release) + '/';
   var R = (window.EFL && EFL.registry) || {}, rel = R.release || '';
   var C = (window.EFL && EFL.files && EFL.files.C00) || {};
   var $ = function (id) { return document.getElementById(id); };
@@ -344,14 +341,10 @@ footer p{margin:.3rem 0}
   if (types.length) show(types.length - 1, false);
   else $('glasses').closest('figure').hidden = true;
 
-  /* ── availability: on the published site, links to files not uploaded yet are marked "soon" ── */
-  var online = /^https?:$/.test(location.protocol);
   function link(href, label, cls) {
     var a = document.createElement('a'); a.href = href; a.textContent = label; if (cls) a.className = cls;
-    if (online) fetch(href, { method: 'HEAD' }).then(function (r) { if (!r.ok) miss(a); }).catch(function () { miss(a); });
     return a;
   }
-  function miss(a) { a.classList.add('missing'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
 
   /* ── paired path, from the catalog ── */
   var series = {}; (R.catalog || []).forEach(function (s) { series[s.series] = s.handbooks || []; });
@@ -364,9 +357,9 @@ footer p{margin:.3rem 0}
     if (h.level && h.level !== '—') meta += '، سطح ' + h.level;
     td.innerHTML = '<div class="hb-title">' + esc(h.title.fa) + '<span class="en">' + esc(h.title.en) + '</span></div><div class="hb-meta">' + esc(meta) + '</div>';
     var f = document.createElement('div'); f.className = 'files';
-    f.appendChild(link('out/' + h.out, 'Markdown'));
-    f.appendChild(link('downloads/pdf/' + stem + '.pdf', 'PDF'));
-    f.appendChild(link('downloads/docx/' + stem + '.docx', 'Word'));
+    f.appendChild(link(DL + stem + '.md', 'Markdown'));
+    f.appendChild(link(DL + stem + '.pdf', 'PDF'));
+    f.appendChild(link(DL + stem + '.docx', 'Word'));
     td.appendChild(f); return td;
   }
   for (var i = 0; i < Math.max(G.length, P.length); i++) {
@@ -381,16 +374,14 @@ footer p{margin:.3rem 0}
   var bundles = [
     ['md', 'Markdown', 'متن خام همهٔ ده جزوه؛ سبک، برای هر ویرایشگر و برای ساختن قالب‌های دیگر'],
     ['pdf', 'PDF', 'آمادهٔ چاپ و خواندن روی گوشی و تبلت'],
-    ['docx', 'Word', 'برای ویرایش و بومی‌سازی؛ پیش از باز کردن، قلم‌ها را نصب کن']
+    ['docx', 'Word', 'برای ویرایش و بومی‌سازی؛ قلم در خود فایل است']
   ];
   bundles.forEach(function (b) {
     var li = document.createElement('li');
     li.innerHTML = '<div><b>' + b[1] + '، همهٔ جزوه‌ها</b><span>' + b[2] + '</span></div>';
-    li.appendChild(link('downloads/lens-efl-v' + rel + '-' + b[0] + '.zip', 'دریافت zip'));
+    li.appendChild(link(DL + 'lens-efl-' + rel + '-' + b[0] + '.zip', 'دریافت zip'));
     $('bundles').appendChild(li);
   });
-  $('fontlinks').appendChild(link('downloads/fonts-vazirmatn.zip', 'دریافت وزیرمتن'));
-  $('fontlinks').appendChild(link('downloads/fonts-sahel.zip', 'دریافت ساحل'));
 
   if (REPO) $('repo-link').innerHTML = '، یا <a href="' + REPO + '" rel="noopener">کد و داده در GitHub</a>';
   $('release').textContent = 'نسخهٔ ' + rel + (R.updated ? '، ' + R.updated : '') + '. ' + (G.length + P.length) + ' جزوه و ' + lessons + ' درس.';
