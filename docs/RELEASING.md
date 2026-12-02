@@ -41,9 +41,10 @@ On GitHub's web pages, click by click:
    `vx.y.z` → **Create new tag: vx.y.z on publish**; *Target*: `main` → *Release title*: `Lens EFL x.y.z` → paste
    the notes → leave *Set as a pre-release* unticked → **Publish release**.
 2. **Wait for the downloads**: **Actions** → the run started by the release (a few minutes). When it is green, the
-   release page lists the handbooks' PDF, DOCX and Markdown files and the three zips. If it fails because the tag
-   does not match `release` in `data/registry.js`, delete the release and the tag and publish again with the right
-   tag.
+   release page lists the handbooks' PDF, DOCX and Markdown files and the three zips. If no run started, start it
+   by hand: **Actions** → **downloads** → **Run workflow** → *tag*: `vx.y.z` → **Run workflow**. If it fails because
+   the tag does not match `release` in `data/registry.js`, delete the release and the tag and publish again with the
+   right tag.
 3. **Check the site**: <https://mohsen-1984.github.io/Lens-EFL/> shows the new version, and its download links open
    the new files.
 4. **Delete the merged branch**: on the merged PR's page → **Delete branch**.
