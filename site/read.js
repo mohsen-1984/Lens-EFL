@@ -1,0 +1,105 @@
+/**
+ * The web reader (read.html): one unit of a handbook per page — ?u=G-L01 (a lesson), ?u=G01-S05 (a section of a
+ * foundations handbook), ?u=G02-REV (a part after the lessons) — or a handbook's own page, ?u=G02: its introduction
+ * and contents. The text is lib/Html.js's, the header is the cover data. Runs before site/chrome.js: it makes the
+ * page's parts the chrome's nav, so the nav-row, the drawer and the dots follow the reader through the lesson.
+ */
+(function () {
+  'use strict';
+  var SITE = window.LensSite, RD = SITE.reader, T = RD.fa, H = window.EFLHtml, R = window.EFLRender, C = SITE.content.fa;
+  var main = document.getElementById('main');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var en = function (s, cls) { return s ? '<span class="' + (cls || 'en') + '" lang="en" dir="ltr">' + esc(s) + '</span>' : ''; };
+  var url = function (dom) { return RD.page + '?u=' + encodeURIComponent(dom); };
+  // a nav label: the heading without its number and emoji
+  var short = function (s) { return s.replace(/^[\d.]+\s+/, '').replace(/^[^\p{L}\p{N}«]+/u, ''); };
+
+  // the chrome on this page
+  Object.keys(RD.chrome).forEach(function (k) { SITE.chrome[k] = Object.assign({}, SITE.chrome[k], RD.chrome[k]); });
+  C.topLink = T.topLink; C.nav = [];
+
+  R.assemble(window.EFL);
+  var files = EFL.files, asked = H.domId((new URLSearchParams(location.search).get('u') || RD.start).trim());
+
+  /* ── where the page is: its handbook, and the pages before and after it in the series ── */
+  function find(dom) {
+    var found = null;
+    (EFL.registry.catalog || []).forEach(function (s) {
+      (s.handbooks || []).forEach(function (hb, i) {
+        if (found || !files[hb.id]) return;
+        var own = dom === hb.id, has = own || files[hb.id].units.some(function (u) { return H.domId(u.id) === dom; });
+        if (has) found = { hb: hb, all: s.handbooks, i: i };
+      });
+    });
+    return found;
+  }
+  var at = find(asked), page = at && H.page(files, at.hb.id, asked);
+  if (at && !page) {                                     // a part of the handbook's own page (G02-START)
+    page = H.page(files, at.hb.id, at.hb.id);
+    if (!location.hash) location.hash = asked;
+  }
+  if (!page) {
+    document.getElementById('top').innerHTML = '<h1 tabindex="-1">' + esc(T.missing) + '</h1><p><a href="index.html#path">' + esc(T.home) + '</a></p>';
+    return;
+  }
+
+  var hb = at.hb, units = H.list(files, hb.id), cover = R.coverData(files, hb.id), own = page.type === 'handbook';
+  var k = own ? -1 : units.findIndex(function (u) { return u.dom === page.dom; });
+  var bookLink = function (b) { return b && files[b.id] ? { dom: b.id, fa: R.coverData(files, b.id).kicker.fa + ': ' + b.title.fa } : null; };
+  var unitLink = function (u) { return u && { dom: u.dom, fa: u.label.fa }; };
+  var prev, next = unitLink(units[k + 1]) || bookLink(at.all[at.i + 1]);
+  if (!own) prev = unitLink(units[k - 1]) || { dom: hb.id, fa: T.handbookPage };
+  else if (at.all[at.i - 1]) {
+    var before = H.list(files, at.all[at.i - 1].id);
+    prev = unitLink(before[before.length - 1]);
+  }
+
+  /* ── the header: the cover's colors, number and titles; on the handbook's page also its five steps and files ── */
+  var col = cover.colors, stem = (hb.out || '').replace(/\.md$/, '');
+  var band = '<div class="band' + (own ? ' band--full' : '') + '">' +
+    '<span class="band__n" aria-hidden="true">' + cover.n + '</span><div class="band__t"><span class="band__k">' + esc(cover.kicker.fa) + '</span>' +
+    (own ? '<h1 tabindex="-1">' + esc(cover.title.fa) + '</h1>' : '<a class="band__name" href="' + url(hb.id) + '">' + esc(cover.title.fa) + '</a>') +
+    en(cover.title.en, 'band__en') + (own ? en(cover.kicker.en, 'band__k') : '') + '</div></div>';
+  var steps = own ? '<nav class="steps" aria-label="' + esc(T.series) + '"><ol>' + cover.steps.map(function (s, i) {
+    return '<li style="--step:' + col.steps[i % col.steps.length] + '"><a href="' + url(at.all[i].id) + '"' + (s.at === 'current' ? ' aria-current="page"' : '') + '><b>' + esc(s.label) + '</b> ' + esc(s.title) + '</a></li>';
+  }).join('') + '</ol></nav>' : '';
+  var crumbs = '<nav class="crumbs" aria-label="' + esc(T.path) + '"><a href="index.html">' + esc(T.home) + '</a>' +
+    (own ? '' : '<a href="' + url(hb.id) + '">' + esc(cover.kicker.fa) + '</a>') +
+    '<span aria-current="page">' + esc(own ? cover.kicker.fa : page.heading.fa) + '</span>' +
+    '<button type="button" class="print" id="print">' + esc(T.print) + '</button></nav>';
+  var links = own ? '<p class="get">' + esc(T.files) + ': ' + [['pdf', 'PDF'], ['docx', 'Word'], ['md', 'Markdown']].map(function (f) {
+    return '<a href="' + SITE.downloads + stem + '.' + f[0] + '" lang="en">' + f[1] + '</a>';
+  }).join(' · ') + '</p>' : '';
+
+  /* ── the handbook's contents ── */
+  function contents() {
+    var group = function (title, list) {
+      return list.length ? '<h3>' + esc(title) + '</h3><ol class="toc">' + list.map(function (u) {
+        return '<li><a href="' + url(u.dom) + '">' + esc(u.label.fa) + en(u.label.en) + '</a></li>';
+      }).join('') + '</ol>' : '';
+    };
+    var of = function (test) { return units.filter(test); };
+    return group(T.lessons, of(function (u) { return u.type === 'lesson'; })) + group(T.sections, of(function (u) { return u.type === 'section'; })) +
+      group(T.after, of(function (u) { return u.type !== 'lesson' && u.type !== 'section'; }));
+  }
+
+  /* ── the page ── */
+  var turn = function (x, cls, label) { return x ? '<a class="' + cls + '" rel="' + cls + '" href="' + url(x.dom) + '"><small>' + esc(label) + '</small>' + esc(x.fa) + '</a>' : '<span></span>'; };
+  var parts = page.parts.map(function (p) {              // the id moves from the heading to its section: the chrome's spy reads sections
+    return { id: p.id, label: short(p.fa), html: p.html.replace(' id="' + p.id + '"', '') };
+  });
+  if (own) parts.push({ id: hb.id + '-contents', label: T.contents, html: '<h2 tabindex="-1">' + esc(T.contents) + '</h2>' + contents() });
+
+  ['dark', 'hero', 'number', 'title', 'soft', 'current'].forEach(function (c) { main.style.setProperty('--cover-' + c, col[c]); });
+  main.className = 'reader';
+  main.innerHTML = '<div class="hero" id="top">' + crumbs + band + steps + links +
+    (own ? '' : '<h1 class="unit-title" tabindex="-1">' + page.headingHtml + '</h1>') + '</div>' +
+    (page.lead.trim() ? '<div class="text lead">' + page.lead + '</div>' : '') +
+    parts.map(function (p) { return '<section class="doc text" id="' + p.id + '">' + p.html + '</section>'; }).join('') +
+    '<nav class="turn" aria-label="' + esc(T.turn) + '">' + turn(prev, 'prev', T.prev) + turn(next, 'next', T.next) + '</nav>';
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.title = (own ? cover.kicker.fa + ': ' + cover.title.fa : page.heading.fa) + ' · ' + cover.brand.fa + ' — ' + cover.brand.en;
+
+  C.nav = parts.map(function (p) { return { id: p.id, label: p.label, short: p.label }; });
+  if (!parts.length) SITE.chrome.dotnav = 'off';
+})();

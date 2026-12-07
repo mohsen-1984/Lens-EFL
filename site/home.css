@@ -119,3 +119,4 @@ figcaption{margin-top:1.8rem;min-height:7.5rem}
   .rails td[data-rail]::before{content:attr(data-rail);display:block;font-size:.8rem;color:var(--soft)}
   .say small{display:none}
 }
+.files .read{font-weight:700}

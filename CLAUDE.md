@@ -22,7 +22,7 @@ Read only what the task needs, in this order:
 
 ## The layout
 
-The repository root is the GitHub Pages root (`main`, folder `/`). `index.html` (the home page), `build.html` (build
+The repository root is the GitHub Pages root (`main`, folder `/`). `index.html` (the home page), `read.html` (the reader), `build.html` (build
 and check in the browser), `lib/` (renderer, checker and HTML renderer: browser and Node), `vendor/` (pinned third-party code), `data/` (the only source of content),
 `out/` (generated Markdown), `assets/brand/` (the logo), `docs/` (documents about the project, not pages), `tools/`
 (Node and headless Chrome). `site/` holds the pages' own scripts and styles and `site/config.js`, the one config object (navigation chrome
