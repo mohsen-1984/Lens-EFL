@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * The release number has one source, `release` in data/registry.js. This lists every other place that shows it and
- * fails until they all say the same.
+ * fails until they all say the same; the site's pages and scripts must not write the number themselves.
  *
  *   node tools/check-version.js
  */
@@ -35,9 +35,14 @@ expect('README.md', current && current[1] === rel, 'release section says ' + (cu
 const newest = read('CHANGELOG.md').match(/^## (\S+)/m);
 expect('CHANGELOG.md', newest && newest[1] === rel, 'newest section is ' + (newest ? newest[1] : 'missing'));
 
-// index.html reads the release from the registry; no number of its own
-const page = read('index.html');
-expect('index.html', /rel = R\.release \|\| ''/.test(page), 'must take the release from registry.js, with no fallback number');
+// the site reads the release from the registry and writes no number of its own
+expect('site/config.js', /release: R\.release \|\| ''/.test(read('site/config.js')) && /text: R\.release \|\| ''/.test(read('site/config.js')),
+  'must take the release (and the version badge) from registry.js, with no fallback number');
+expect('site/home.js', /rel = R\.release \|\| ''/.test(read('site/home.js')), 'must take the release from registry.js, with no fallback number');
+['index.html', 'site/config.js', 'site/home.js', 'site/chrome.js'].forEach(f => {
+  const m = read(f).match(/\b\d+\.\d+\.\d+\b/g) || [];
+  expect(f, !m.includes(rel), 'writes the release number ' + rel + ' itself');
+});
 
 if (problems.length) { console.log('release ' + rel + ' — not everywhere:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log('release ' + rel + ' everywhere');
