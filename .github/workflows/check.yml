@@ -21,6 +21,8 @@ jobs:
         run: node tools/headless-build.js
       - name: The cover rules fire
         run: node tests/cover.test.js
+      - name: Every handbook converts to HTML for the web reader
+        run: node tests/html.test.js
       - name: The site's pages in headless Chrome — the chrome's self-checks at 12 widths, both themes
         run: node tools/headless-site.js --shots site-shots
       - name: Screenshots of the site, for a look (Summary → Artifacts → site)

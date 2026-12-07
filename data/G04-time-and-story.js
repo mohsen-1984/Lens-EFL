@@ -4292,7 +4292,7 @@ window.EFL = window.EFL || {};
         {
          "id": "G-54",
          "wrong": "*I was tired, I went home.*",
-         "right": "*…**, so** I went home.*",
+         "right": "*I was **tired, so** I went home.*",
          "why": "ویرگول به‌تنهایی کافی نیست",
          "source": "SRC.transfer",
          "contrast": "CT.absentFa",
@@ -6950,7 +6950,7 @@ window.EFL = window.EFL || {};
   "id": "G04",
   "kind": "handbook",
   "series": "G",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "intro": []
  }
 });
