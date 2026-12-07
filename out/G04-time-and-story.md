@@ -82,9 +82,9 @@
 <table style="width:100%;">
 <tr>
 <td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; border-right:3pt solid #137A78; padding:12pt 14pt;">
-<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">نسخهٔ 1.0.0</p>
-<p style="font-size:9pt; color:#3C4A63;">11 آذر 1405</p>
-<p style="font-size:8.5pt; color:#7A8496;">December 2, 2026</p>
+<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">نسخهٔ 1.1.0</p>
+<p style="font-size:9pt; color:#3C4A63;">16 آذر 1405</p>
+<p style="font-size:8.5pt; color:#7A8496;">December 7, 2026</p>
 </td>
 <td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; padding:12pt 14pt;">
 <p style="font-size:8.5pt; color:#3C4A63;">تماس با پدیدآورنده، از جمله پیشنهاد بازبینی یا بهبود:</p>
@@ -107,7 +107,7 @@
 
 A five-handbook self-study grammar series for Persian-speaking teenagers — CEFR A1–A2+
 
-*نسخهٔ 1.0.0 — Release 1.0.0 (2026-12-02)*
+*نسخهٔ 1.1.0 — Release 1.1.0 (2026-12-07)*
 
 | جزوهٔ 1 | جزوهٔ 2 | جزوهٔ 3 | **جزوهٔ 4** | جزوهٔ 5 |
 |---|---|---|---|---|

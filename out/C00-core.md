@@ -100,7 +100,7 @@
 >
 > A five-handbook self-study grammar series for Persian-speaking teenagers — CEFR A1–A2+
 >
-> *نسخهٔ 1.0.0 — Release 1.0.0 (2026-12-02)*
+> *نسخهٔ 1.1.0 — Release 1.1.0 (2026-12-07)*
 
 ### سری تلفظ — Pronunciation Series
 
@@ -114,7 +114,7 @@
 >
 > A five-handbook self-study American English pronunciation series for Persian-speaking teenagers — A1 entry, B1 pronunciation target
 >
-> *نسخهٔ 1.0.0 — Release 1.0.0 (2026-12-02)*
+> *نسخهٔ 1.1.0 — Release 1.1.0 (2026-12-07)*
 
 ## Id و فضای نام‌ها — Ids & Namespaces
 
