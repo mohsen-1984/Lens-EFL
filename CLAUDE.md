@@ -25,8 +25,8 @@ Read only what the task needs, in this order:
 The repository root is the GitHub Pages root (`main`, folder `/`). `index.html` (the home page), `build.html` (build
 and check in the browser), `lib/` (renderer and checker: browser and Node), `data/` (the only source of content),
 `out/` (generated Markdown), `assets/brand/` (the logo), `docs/` (documents about the project, not pages), `tools/`
-(Node and headless Chrome). From 1.1.0, `site/` holds the pages' own scripts and styles; code Node also runs stays in
-`lib/`. Every folder has a `README.md`. Decision D-035.
+(Node and headless Chrome). `site/` holds the pages' own scripts and styles and `site/config.js`, the one config object (navigation chrome
+v4's knobs included); code Node also runs stays in `lib/`. Every folder has a `README.md`. Decision D-035.
 
 ## The agreements
 
@@ -40,7 +40,7 @@ and check in the browser), `lib/` (renderer and checker: browser and Node), `dat
    own rules (`C00-core`, `G00`, `P00`).
 4. **Content lives only in `data/`.** `out/` is generated and never edited by hand; a changed data file raises its own
    `meta.version`. Record Ids are permanent (`data/ids-baseline.js`).
-5. **After every change**, keep green: `node tools/check.js` (0 errors, 0 warnings) · `node tools/render.js --verify` · `node tools/check-version.js` · `node tests/cover.test.js` ·
+5. **After every change**, keep green: `node tools/check.js` (0 errors, 0 warnings) · `node tools/render.js --verify` · `node tools/check-version.js` · `node tests/cover.test.js` · `node tools/headless-site.js` ·
    `node tools/headless-build.js`. A new rule comes with a case that makes it fire.
 6. **Visible changes come with artifacts.** A PR that changes what a reader sees (a handbook, a cover, a page, a
    download) gives the owner the built files as a GitHub Actions artifact, with where to click. The owner checks by

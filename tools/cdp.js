@@ -43,7 +43,7 @@ async function open(url, { label = 'lens' } = {}) {
   };
   await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
   await send('Page.navigate', { url });
-  return { evaluate, until, errors, close: () => { try { ws.close(); } catch (e) { /* closed */ } chrome.kill(); } };
+  return { send, evaluate, until, errors, close: () => { try { ws.close(); } catch (e) { /* closed */ } chrome.kill(); } };
 }
 
 module.exports = { open, sleep };

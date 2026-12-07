@@ -21,6 +21,14 @@ jobs:
         run: node tools/headless-build.js
       - name: The cover rules fire
         run: node tests/cover.test.js
+      - name: The site's pages in headless Chrome — the chrome's self-checks at 12 widths, both themes
+        run: node tools/headless-site.js --shots site-shots
+      - name: Screenshots of the site, for a look (Summary → Artifacts → site)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site-shots/
       - name: The release number is the same everywhere
         run: node tools/check-version.js
       - name: The handbooks' Markdown, for a look (Summary → Artifacts → markdown)

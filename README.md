@@ -67,6 +67,7 @@ lens-efl/              ریشهٔ GitHub Pages (main، پوشهٔ /)
 ├── index.html         صفحهٔ معرفی و دریافت
 ├── build.html         ساخت Markdown و وارسی خودکار در مرورگر
 ├── lib/               renderer و checker، مشترک میان build.html، Node و خوانندهٔ وب آینده
+├── site/              اسکریپت و CSS صفحه‌ها؛ `config.js` تنها شیء تنظیمات سایت
 ├── data/              تنها منبع محتوا، به‌علاوهٔ زیرمجموعهٔ CMUdict
 ├── out/               جزوه‌ها و سندهای قاعدهٔ ساخته‌شده
 ├── assets/brand/      نشان: روشن، تیره، favicon

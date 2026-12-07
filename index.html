@@ -1,185 +1,93 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لنز — Lens EFL</title>
 <meta name="description" content="لنز: مجموعهٔ رایگان خودآموز گرامر و تلفظ انگلیسی برای نوجوانان فارسی‌زبان، که انگلیسی را از دریچهٔ فارسی آموزش می‌دهد.">
+<meta property="og:title" content="لنز — Lens EFL">
+<meta property="og:description" content="انگلیسی از دریچهٔ فارسی: ده جزوهٔ رایگان خودآموز گرامر و تلفظ برای نوجوانان فارسی‌زبان.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohsen-1984.github.io/Lens-EFL/">
+<meta property="og:locale" content="fa_IR">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<!-- Boot: before first paint — the saved or preferred theme, so there is no flash of the wrong one -->
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('lens.theme'); } catch (e) {}
+  if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  d.setAttribute('data-theme', t);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-/* ── tokens ─────────────────────────────────────────────
-   ink    #1D2B45  frame of the glasses, text
-   lens   #1FA3A0  the overlap: where Persian and English meet
-   glass  #E6F3F2  tint inside each lens
-   paper  #F7F9F9  page
-   mist   #DCE4E6  rules, quiet borders
-   soft   #5A6779  secondary text                                   */
-:root{
-  --ink:#1D2B45; --lens:#1FA3A0; --lens-ink:#127874; --glass:#E6F3F2;
-  --paper:#F7F9F9; --raised:#FFFFFF; --mist:#DCE4E6; --soft:#56637A;
-  --fa:'Vazirmatn',Tahoma,sans-serif; --en:'Source Serif 4',Georgia,serif;
-  --wrap:70rem; --gut:clamp(1rem,4vw,2.5rem);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --ink:#F2F1EC; --lens:#2BB8B4; --lens-ink:#5FD3CF; --glass:#1E3350;
-    --paper:#15203A; --raised:#1B2945; --mist:#2C3D5C; --soft:#A9B4C6;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#F2F1EC; --lens:#2BB8B4; --lens-ink:#5FD3CF; --glass:#1E3350;
-  --paper:#15203A; --raised:#1B2945; --mist:#2C3D5C; --soft:#A9B4C6;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.95 var(--fa);font-feature-settings:"ss01"}
-a{color:var(--lens-ink);text-underline-offset:.25em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--lens);outline-offset:3px;border-radius:4px}
-.en{font-family:var(--en);font-style:italic;direction:ltr;unicode-bidi:isolate}
-.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--en)}
-.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
-h1,h2,h3{line-height:1.35;margin:0;font-weight:800}
-h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.4rem}
-h3{font-size:1.15rem;font-weight:700}
-p{margin:0 0 1rem}
-.lede{color:var(--soft);max-width:38rem}
-section{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--mist)}
-
-/* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.2rem}
-.brand svg{width:2.4rem;height:2.4rem}
-.brand small{font:600 1rem var(--en);color:var(--soft)}
-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:500}
-nav a:hover{color:var(--lens-ink)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding-block:clamp(2rem,6vw,4.5rem) clamp(3rem,7vw,5rem)}
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);letter-spacing:-.01em}
-.hero h1 .en{display:block;font-size:.5em;font-weight:400;color:var(--soft);margin-top:.5rem;letter-spacing:0}
-.hero .lede{font-size:1.15rem;margin-top:1.3rem}
-.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn{display:inline-block;padding:.7rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--lens-ink);border-color:var(--lens-ink)}
-.btn.ghost{color:var(--ink)}
-.btn.ghost:hover{border-color:var(--lens-ink);color:var(--lens-ink)}
-
-/* the lens */
-.lens-demo{margin:0}
-.glasses{position:relative;aspect-ratio:591/320;width:100%}
-.glasses svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.glasses .frame{fill:var(--glass);stroke:var(--ink);stroke-width:10;stroke-linecap:round}
-.glasses .arms{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round}
-.glasses .overlap{fill:var(--lens);transform-origin:295.5px 160px}
-.say{position:absolute;top:50%;width:28%;margin:0;transform:translate(50%,-50%);text-align:center;line-height:1.5;transition:opacity .25s ease}
-.say.fa{right:26.3%;font-size:clamp(.9rem,2vw,1.3rem);font-weight:700}
-.say.en{right:73.7%;font-size:clamp(1.05rem,2.5vw,1.55rem);font-weight:600}
-.say mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 color-mix(in srgb,var(--lens) 38%,transparent)}
-.say s{text-decoration-color:var(--lens);text-decoration-thickness:3px}
-.say small{display:block;font:500 .72rem/1.4 var(--fa);font-style:normal;color:var(--soft);margin-top:.35rem}
-.glasses.swap .say{opacity:0}
-.side{position:absolute;bottom:-3%;font-size:.85rem;color:var(--soft);transform:translateX(50%)}
-.side.fa{right:25.4%}
-.side.en{right:74.6%}
-figcaption{margin-top:1.8rem;min-height:7.5rem}
-.ct-name{font-weight:800;font-size:1.15rem}
-.ct-name .en{font-weight:400;color:var(--soft);margin-inline-start:.4rem;font-size:.95em}
-.ct-what{margin:.2rem 0 .3rem}
-.ct-do{color:var(--soft);margin:0}
-.ct-do b{color:var(--ink)}
-.picker{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;padding:0;list-style:none}
-.picker button{font:500 .92rem var(--fa);padding:.35rem .9rem;border-radius:999px;border:1.5px solid var(--mist);background:transparent;color:var(--ink);cursor:pointer}
-.picker button:hover{border-color:var(--lens)}
-.picker button[aria-pressed="true"]{background:var(--lens);border-color:var(--lens);color:#fff}
-@media (prefers-reduced-motion:no-preference){
-  .glasses.pulse .overlap{animation:pulse .5s ease}
-  @keyframes pulse{40%{transform:scaleX(1.18)}}
-}
-
-/* paired path */
-.path-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
-.rails{width:100%;border-collapse:collapse}
-.rails th{font-weight:500;color:var(--soft);font-size:.9rem;text-align:right;padding:0 1rem .6rem 0}
-.rails th:first-child{padding-right:0;width:3.5rem}
-.rails td{vertical-align:top;padding:1.1rem 1rem 1.1rem 0;border-top:1px solid var(--mist)}
-.rails td:first-child{padding-right:0}
-.step{font:800 1.6rem/1 var(--fa);color:var(--lens-ink)}
-.hb-title{font-weight:700;font-size:1.05rem;line-height:1.5}
-.hb-title .en{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
-.hb-meta{font-size:.88rem;color:var(--soft);margin:.25rem 0 .35rem}
-.files{display:flex;gap:.9rem;font-size:.9rem;flex-wrap:wrap}
-.rail-label{display:flex;align-items:center;gap:.45rem}
-.rail-label i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;border:2.5px solid var(--ink)}
-.rail-label.p i{background:var(--lens);border-color:var(--lens)}
-.path-note{color:var(--soft);font-size:.95rem;margin-top:1.4rem;max-width:44rem}
-
-/* audiences */
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-top:2.2rem}
-.who h3{display:flex;align-items:baseline;gap:.5rem;padding-bottom:.6rem;margin-bottom:.9rem;border-bottom:3px solid var(--ink)}
-.who h3 .en{font-weight:400;font-size:.9rem;color:var(--soft)}
-.who ul{margin:0;padding:0;list-style:none}
-.who li{padding-block:.45rem;line-height:1.8}
-.who li + li{border-top:1px dashed var(--mist)}
-.who li b{display:block}
-.code{font:600 .88em var(--en);direction:ltr;unicode-bidi:isolate;background:var(--glass);padding:.05em .35em;border-radius:4px;font-style:normal}
-
-/* downloads */
-.dl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);margin-top:2rem}
-.bundles{list-style:none;margin:0;padding:0}
-.bundles li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid var(--mist)}
-.bundles li:last-child{border-bottom:1px solid var(--mist)}
-.bundles b{display:block}
-.bundles span{color:var(--soft);font-size:.92rem}
-.bundles a{white-space:nowrap;font-weight:700}
-.fonts{background:var(--raised);border:1px solid var(--mist);border-radius:14px;padding:1.4rem 1.5rem}
-.fonts h3{margin-bottom:.5rem}
-.fonts p{font-size:.95rem}
-.fonts .pair a{font-weight:700}
-
-/* soon + make */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,4rem)}
-.duo p{color:var(--soft)}
-footer{border-top:1px solid var(--mist);padding-block:2rem 3rem;color:var(--soft);font-size:.92rem}
-footer p{margin:.3rem 0}
-
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr}
-  .who,.dl,.duo{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  nav ul{gap:1rem;font-size:.95rem}
-  .rails thead{display:none}
-  .rails,.rails tbody,.rails tr,.rails td{display:block;width:100%}
-  .rails tr{border-top:1px solid var(--mist);padding-block:.8rem}
-  .rails td{border:0;padding:.4rem 0}
-  .rails td[data-rail]::before{content:attr(data-rail);display:block;font-size:.8rem;color:var(--soft)}
-  .say small{display:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/shell.css">
+<link rel="stylesheet" href="site/home.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#" aria-label="لنز، صفحهٔ اصلی">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg>
-      لنز <small>Lens EFL</small>
-    </a>
-    <nav aria-label="بخش‌ها"><ul>
-      <li><a href="#path">جزوه‌ها</a></li>
-      <li><a href="#who">برای چه کسی</a></li>
-      <li><a href="#download">دریافت</a></li>
-      <li><a href="#make">سازندگان</a></li>
-    </ul></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev-end" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-start" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+</svg>
+
+  <a class="skip" href="#main" data-i18n="skip">پرش به محتوا</a>
+
+  <header class="site-header" id="header" data-nav="brand-row" data-menu="off" data-steps="">
+    <div class="brand-row" id="brandRow">
+      <!-- the menu button is MOVED (real DOM order) to the start or end of this
+           row by render(), so focus order always matches visual order -->
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="ncDrawer">
+        <svg class="ic ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ic ic-close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <a class="brand" id="brand" href="#top">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="brand__text">
+          <span class="brand__org"><span class="o-full" data-i18n="org"></span><span class="o-short" data-i18n="orgShort"></span></span>
+          <span class="brand__dept" data-i18n="dept"></span>
+          <span class="brand__org brand-measure" id="brandMeasure" aria-hidden="true"></span>
+        </span>
+        <span class="ver-badge" id="brandVer" lang="en"></span>
+      </a>
+      <div class="nav-slot" id="navSlot">
+        <nav class="site-nav" id="siteNav"></nav>
+      </div>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-arrow nav-arrow--start" type="button" tabindex="-1" aria-hidden="true" data-dir="start"><svg class="ic ic-flip"><use href="#i-chev-start"/></svg></button>
+      <div class="nav-scroller" id="navScroller"></div>
+      <button class="nav-arrow nav-arrow--end" type="button" tabindex="-1" aria-hidden="true" data-dir="end"><svg class="ic ic-flip"><use href="#i-chev-end"/></svg></button>
+    </div>
   </header>
 
-  <main>
-  <div class="hero">
+  <div class="scrim" id="scrim"></div>
+  <dialog class="drawer" id="ncDrawer" data-side="start">
+    <div class="drawer__head">
+      <span class="drawer__brand">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="brand__text">
+          <span class="brand__org" data-i18n="org"></span>
+          <span class="brand__dept" data-i18n="dept"></span>
+        </span>
+        <span class="ver-badge" id="drawerVer" lang="en"></span>
+      </span>
+      <button class="icon-btn drawer__close" id="drawerClose" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <nav id="drawerNav"></nav>
+    <div class="drawer__actions" id="drawerActions"></div>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+  <div class="hero" id="top">
     <div>
       <h1>انگلیسی را از دریچهٔ فارسی ببین<span class="en">English through the Lens of Persian</span></h1>
       <p class="lede">تو همین حالا یک زبان را کامل بلدی. لنز از همان شروع می‌کند: هر درس اول نشان می‌دهد فارسی چه می‌کند، بعد دقیقاً کجا انگلیسی فرق دارد، و چه خطایی از همین تفاوت می‌آید. ده جزوهٔ رایگان، گرامر و تلفظ، برای نوجوانان فارسی‌زبان.</p>
@@ -212,7 +120,7 @@ footer p{margin:.3rem 0}
     </figure>
   </div>
 
-  <section id="path" aria-labelledby="path-h">
+  <section class="doc" id="path" aria-labelledby="path-h">
     <div class="path-head">
       <div>
         <h2 id="path-h">ده جزوه، دو مسیر هم‌قدم</h2>
@@ -227,7 +135,7 @@ footer p{margin:.3rem 0}
     <p class="path-note">جزوهٔ 1 هر سری نقشهٔ راه است: چطور بخوانی، کلید بازنویسی تلفظ، آزمون تشخیصی و پرامپت مادر برای دستیار هوش مصنوعی. Markdown را در هر ویرایشگر یا نمایشگر Markdown باز کن؛ PDF برای چاپ و خواندن روی گوشی است و Word برای ویرایش.</p>
   </section>
 
-  <section id="who" aria-labelledby="who-h">
+  <section class="doc" id="who" aria-labelledby="who-h">
     <h2 id="who-h">برای چه کسی؟</h2>
     <p class="lede">لنز برای خودآموزی نوشته شده، ولی سه گروه از آن بیشترین استفاده را می‌برند.</p>
     <div class="who">
@@ -259,7 +167,7 @@ footer p{margin:.3rem 0}
     </div>
   </section>
 
-  <section id="download" aria-labelledby="dl-h">
+  <section class="doc" id="download" aria-labelledby="dl-h">
     <h2 id="dl-h">دریافت</h2>
     <p class="lede">همهٔ جزوه‌ها با هم، در سه قالب. هر جزوه را جداگانه هم می‌توانی از جدول بالا بگیری.</p>
     <div class="dl">
@@ -273,7 +181,7 @@ footer p{margin:.3rem 0}
     <p class="path-note">فایل‌های PDF و Word با <a href="https://mohsen-1984.github.io/kelk/" rel="noopener">کلک</a> از همین Markdown ساخته شده‌اند؛ کلک ابزاری رایگان برای تبدیل Markdown فارسی به Word و PDF است.</p>
   </section>
 
-  <section id="make" aria-labelledby="make-h">
+  <section class="doc" id="make" aria-labelledby="make-h">
     <div class="duo">
       <div>
         <h2>به‌زودی: درس‌ها روی وب</h2>
@@ -283,109 +191,34 @@ footer p{margin:.3rem 0}
         <h2 id="make-h">سازندگان و ویراستاران</h2>
         <p>هیچ جزوه‌ای دستی نوشته نمی‌شود. همهٔ محتوا داده است، در پوشهٔ <span class="code">data</span>؛ صفحهٔ سازنده Markdown را از آن می‌سازد و پیش از هر تغییر صدها قاعدهٔ آموزشی را خودکار وارسی می‌کند.</p>
         <p><a href="build.html">باز کردن صفحهٔ سازنده</a><span id="repo-link"></span></p>
+<p class="path-note" id="release"></p>
       </div>
     </div>
   </section>
   </main>
 
-  <footer>
-    <p id="release"></p>
-    <p>نشان، داده و جزوه‌ها: پروژهٔ لنز. قلم: وزیرمتن از زنده‌یاد صابر راستی‌کردار؛ واژه‌نامهٔ تلفظ <span class="ltr">CMUdict</span> از دانشگاه کارنگی ملون؛ نمادها از <span class="ltr">Lucide</span>.</p>
+  <footer class="site-footer" id="footer" data-show="on">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="footer-brand__text">
+          <span class="footer-brand__line">
+            <span class="footer-brand__name" data-i18n="org"></span>
+            <span class="ver-badge" id="footVer" lang="en"></span>
+          </span>
+          <span data-i18n="dept"></span>
+        </span>
+      </div>
+      <nav class="footer-links" id="footerLinks"></nav>
+      <p class="footer-credits" id="footCredits"></p>
+    </div>
   </footer>
-</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/registry.js"></script>
 <script src="data/C00-core.js"></script>
-<script>
-(function () {
-  'use strict';
-  /* Where the files live: the downloads are attached to the GitHub release of this version (built by
-     .github/workflows/downloads.yml), so every name follows the release number in registry.js. */
-  var REPO = 'https://github.com/mohsen-1984/Lens-EFL';
-  var DL = REPO + '/releases/download/v' + (window.EFL && EFL.registry && EFL.registry.release) + '/';
-  var R = (window.EFL && EFL.registry) || {}, rel = R.release || '';
-  var C = (window.EFL && EFL.files && EFL.files.C00) || {};
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-
-  /* ── the lens: one example per contrast type; names and strategies come from C00 ── */
-  var EX = {
-    'CT.same':      { fa: 'و', en: 'and', note: 'همان کار، همان جا' },
-    'CT.absentFa':  { fa: 'هوا سرده', en: '<mark>It</mark> <mark>is</mark> cold.', note: 'دو کلمه که فارسی لازم ندارد' },
-    'CT.absentEn':  { fa: 'مردی که <s>باهاش</s> حرف زدم', en: 'the man I talked to', note: 'ضمیر اضافه' },
-    'CT.oneToMany': { fa: 'او', en: '<mark>he</mark> / <mark>she</mark>', note: 'یک کلمه، دو انتخاب' },
-    'CT.order':     { fa: 'ماشینِ قرمز', en: 'a <mark>red</mark> car', note: 'صفت پیش از اسم' }
-  };
-  var types = (C.contrastTypes || []).filter(function (t) { return EX[t.id]; });
-  var g = $('glasses'), picker = $('picker');
-  function show(i, animate) {
-    var t = types[i], ex = EX[t.id];
-    var paint = function () {
-      $('say-fa').innerHTML = ex.fa + '<small>' + esc(ex.note) + '</small>';
-      $('say-en').innerHTML = ex.en;
-      $('ct-name').innerHTML = esc(t.title.fa) + ' <span class="en">' + esc(t.title.en) + '</span>';
-      $('ct-what').textContent = (t.happensL || t.happens) + '.';
-      $('ct-do').innerHTML = '<b>راهبرد:</b> ' + esc(t.strategy) + '.';
-      g.classList.remove('swap');
-    };
-    [].forEach.call(picker.querySelectorAll('button'), function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return paint();
-    g.classList.add('swap'); g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse');
-    setTimeout(paint, 220);
-  }
-  types.forEach(function (t, i) {
-    var li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.textContent = t.title.fa; b.addEventListener('click', function () { show(i, true); });
-    li.appendChild(b); picker.appendChild(li);
-  });
-  if (types.length) show(types.length - 1, false);
-  else $('glasses').closest('figure').hidden = true;
-
-  function link(href, label, cls) {
-    var a = document.createElement('a'); a.href = href; a.textContent = label; if (cls) a.className = cls;
-    return a;
-  }
-
-  /* ── paired path, from the catalog ── */
-  var series = {}; (R.catalog || []).forEach(function (s) { series[s.series] = s.handbooks || []; });
-  var G = series.G || [], P = series.P || [], body = $('rails').tBodies[0];
-  function cell(h, rail) {
-    var td = document.createElement('td'); td.setAttribute('data-rail', rail);
-    if (!h) return td;
-    var stem = (h.out || '').replace(/\.md$/, ''), n = (h.lessons || []).length;
-    var meta = n ? n + ' درس' : 'مبانی و نقشهٔ راه';
-    if (h.level && h.level !== '—') meta += '، سطح ' + h.level;
-    td.innerHTML = '<div class="hb-title">' + esc(h.title.fa) + '<span class="en">' + esc(h.title.en) + '</span></div><div class="hb-meta">' + esc(meta) + '</div>';
-    var f = document.createElement('div'); f.className = 'files';
-    f.appendChild(link(DL + stem + '.md', 'Markdown'));
-    f.appendChild(link(DL + stem + '.pdf', 'PDF'));
-    f.appendChild(link(DL + stem + '.docx', 'Word'));
-    td.appendChild(f); return td;
-  }
-  for (var i = 0; i < Math.max(G.length, P.length); i++) {
-    var tr = document.createElement('tr'), first = document.createElement('td');
-    first.innerHTML = '<span class="step">' + (i + 1) + '</span>';
-    tr.appendChild(first); tr.appendChild(cell(G[i], 'گرامر')); tr.appendChild(cell(P[i], 'تلفظ'));
-    body.appendChild(tr);
-  }
-
-  /* ── bundles and fonts ── */
-  var lessons = G.concat(P).reduce(function (a, h) { return a + (h.lessons || []).length; }, 0);
-  var bundles = [
-    ['md', 'Markdown', 'متن خام همهٔ ده جزوه؛ سبک، برای هر ویرایشگر و برای ساختن قالب‌های دیگر'],
-    ['pdf', 'PDF', 'آمادهٔ چاپ و خواندن روی گوشی و تبلت'],
-    ['docx', 'Word', 'برای ویرایش و بومی‌سازی؛ قلم در خود فایل است']
-  ];
-  bundles.forEach(function (b) {
-    var li = document.createElement('li');
-    li.innerHTML = '<div><b>' + b[1] + '، همهٔ جزوه‌ها</b><span>' + b[2] + '</span></div>';
-    li.appendChild(link(DL + 'lens-efl-' + rel + '-' + b[0] + '.zip', 'دریافت zip'));
-    $('bundles').appendChild(li);
-  });
-
-  if (REPO) $('repo-link').innerHTML = '، یا <a href="' + REPO + '" rel="noopener">کد و داده در GitHub</a>';
-  $('release').textContent = 'نسخهٔ ' + rel + (R.updated ? '، ' + R.updated : '') + '. ' + (G.length + P.length) + ' جزوه و ' + lessons + ' درس.';
-})();
-</script>
+<script src="site/config.js"></script>
+<script src="site/home.js"></script>
+<script src="site/chrome.js"></script>
 </body>
 </html>
