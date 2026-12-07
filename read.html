@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خواندن درس‌ها · لنز — Lens EFL</title>
+<meta name="description" content="درس‌های گرامر و تلفظ لنز روی وب: انگلیسی از دریچهٔ فارسی، برای نوجوانان فارسی‌زبان.">
+<meta property="og:title" content="خواندن درس‌ها · لنز — Lens EFL">
+<meta property="og:description" content="انگلیسی از دریچهٔ فارسی: ده جزوهٔ رایگان خودآموز گرامر و تلفظ برای نوجوانان فارسی‌زبان.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohsen-1984.github.io/Lens-EFL/read.html">
+<meta property="og:locale" content="fa_IR">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<!-- Boot: before first paint — the saved or preferred theme, so there is no flash of the wrong one -->
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('lens.theme'); } catch (e) {}
+  if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  d.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/shell.css">
+<link rel="stylesheet" href="site/read.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev-end" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-start" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+</svg>
+
+  <a class="skip" href="#main" data-i18n="skip">پرش به محتوا</a>
+
+  <header class="site-header" id="header" data-nav="brand-row" data-menu="off" data-steps="">
+    <div class="brand-row" id="brandRow">
+      <!-- the menu button is MOVED (real DOM order) to the start or end of this
+           row by render(), so focus order always matches visual order -->
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="ncDrawer">
+        <svg class="ic ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ic ic-close" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <a class="brand" id="brand" href="#top">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="brand__text">
+          <span class="brand__org"><span class="o-full" data-i18n="org"></span><span class="o-short" data-i18n="orgShort"></span></span>
+          <span class="brand__dept" data-i18n="dept"></span>
+          <span class="brand__org brand-measure" id="brandMeasure" aria-hidden="true"></span>
+        </span>
+        <span class="ver-badge" id="brandVer" lang="en"></span>
+      </a>
+      <div class="nav-slot" id="navSlot">
+        <nav class="site-nav" id="siteNav"></nav>
+      </div>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-arrow nav-arrow--start" type="button" tabindex="-1" aria-hidden="true" data-dir="start"><svg class="ic ic-flip"><use href="#i-chev-start"/></svg></button>
+      <div class="nav-scroller" id="navScroller"></div>
+      <button class="nav-arrow nav-arrow--end" type="button" tabindex="-1" aria-hidden="true" data-dir="end"><svg class="ic ic-flip"><use href="#i-chev-end"/></svg></button>
+    </div>
+  </header>
+
+  <div class="scrim" id="scrim"></div>
+  <dialog class="drawer" id="ncDrawer" data-side="start">
+    <div class="drawer__head">
+      <span class="drawer__brand">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="brand__text">
+          <span class="brand__org" data-i18n="org"></span>
+          <span class="brand__dept" data-i18n="dept"></span>
+        </span>
+        <span class="ver-badge" id="drawerVer" lang="en"></span>
+      </span>
+      <button class="icon-btn drawer__close" id="drawerClose" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <nav id="drawerNav"></nav>
+    <div class="drawer__actions" id="drawerActions"></div>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+  <!-- site/read.js fills this from the data: read.html?u=G-L01 (a unit) or ?u=G02 (a handbook) -->
+  <div class="hero" id="top"><p class="wait" role="status">در حال باز کردن درس…</p></div>
+  <noscript><p>این صفحه درس را با JavaScript می‌سازد. بدون آن، جزوه‌ها را از <a href="index.html">صفحهٔ خانه</a> دریافت کن.</p></noscript>
+  </main>
+
+  <footer class="site-footer" id="footer" data-show="on">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="mark" aria-hidden="true"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z" fill="var(--lens)"/><g fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><circle cx="16.5" cy="23.25" r="11"/><circle cx="31.5" cy="23.25" r="11"/><path d="M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75"/></g></svg></span>
+        <span class="footer-brand__text">
+          <span class="footer-brand__line">
+            <span class="footer-brand__name" data-i18n="org"></span>
+            <span class="ver-badge" id="footVer" lang="en"></span>
+          </span>
+          <span data-i18n="dept"></span>
+        </span>
+      </div>
+      <nav class="footer-links" id="footerLinks"></nav>
+      <p class="footer-credits" id="footCredits"></p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- every handbook: their texts refer to each other (lib/Html.js); tests/html.test.js checks this list -->
+<script src="data/registry.js"></script>
+<script src="data/C00-core.js"></script>
+<script src="data/C00-assets.js"></script>
+<script src="data/G00-conventions.js"></script>
+<script src="data/P00-conventions.js"></script>
+<script src="data/G01-foundations.js"></script>
+<script src="data/G02-sentence-engine.js"></script>
+<script src="data/G03-world-around.js"></script>
+<script src="data/G04-time-and-story.js"></script>
+<script src="data/G05-longer-sentences.js"></script>
+<script src="data/P01-foundations.js"></script>
+<script src="data/P02-sounds.js"></script>
+<script src="data/P03-word.js"></script>
+<script src="data/P04-sentence.js"></script>
+<script src="data/P05-connected-speech.js"></script>
+<script src="vendor/marked.umd.min_18.0.14.js"></script>
+<script src="lib/Render.js"></script>
+<script src="lib/Html.js"></script>
+<script src="site/config.js"></script>
+<script src="site/read.js"></script>
+<script src="site/chrome.js"></script>
+</body>
+</html>

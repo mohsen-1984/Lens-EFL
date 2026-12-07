@@ -14,7 +14,7 @@
     homeLink: true, navPlacement: 'auto', navOverflow: 'nav-row',
     ladder: ['nav-tight', 'nav-short', 'nav-overflow', 'link-icon', 'brand-version', 'lang-short', 'secondary-to-drawer',
              'controls-tight', 'brand-dept', 'brand-short', 'brand-ellipsis', 'brand-mark'],
-    brand: { minVisibleChars: 8 }, mobileFloor: null,
+    brand: { minVisibleChars: 8, href: '' }, mobileFloor: null,
     version: { text: '', header: true, footer: true },
     footer: { show: true, repo: '', contact: '', license: '' },
     dotnav: 'auto', spy: { line: 0.30, offset: 16, lockMs: 1200 }
@@ -68,7 +68,7 @@
   var S = { cfg: null, lang: 'en', c: null };
   // every nav rendering (navbar, nav-row, drawer, dot-nav, spy) reads this one list
   function navItems() {
-    var c = S.c, home = S.cfg.homeLink ? [{ id: HOME_ID, label: c.aria.home, short: c.aria.home }] : [];
+    var c = S.c, top = c.topLink || c.aria.home, home = S.cfg.homeLink ? [{ id: HOME_ID, label: top, short: top }] : [];
     return home.concat(c.nav);
   }
 
@@ -91,6 +91,7 @@
         var k = n.getAttribute('data-i18n'); if (c[k] != null) n.textContent = c[k];
       });
       $('brand').setAttribute('aria-label', c.aria.home);
+      $('brand').setAttribute('href', cfg.brand.href || '#' + HOME_ID);
       $('siteNav').setAttribute('aria-label', c.aria.primaryNav);
       $('drawerNav').setAttribute('aria-label', c.aria.drawerNav);
       $('ncDrawer').setAttribute('aria-label', c.aria.menuDialog);
@@ -244,7 +245,11 @@
     fits: function () {
       var r = $('brandRow'), vw = document.documentElement.clientWidth;
       var excess = Math.max(0, Math.ceil($('header').getBoundingClientRect().width - vw));
-      return r.scrollWidth + excess <= r.clientWidth + 2;
+      // in RTL, scrollWidth leaves out the end padding: the row's last child must also end inside the padding
+      var kids = Array.prototype.filter.call(r.children, function (n) { return n.getClientRects().length; });
+      var last = kids[kids.length - 1].getBoundingClientRect(), box = r.getBoundingClientRect(), cs = getComputedStyle(r);
+      var over = isRTL() ? box.left + parseFloat(cs.paddingLeft) - last.left : last.right - (box.right - parseFloat(cs.paddingRight));
+      return r.scrollWidth + excess <= r.clientWidth + 2 && over <= 2;
     },
 
     apply: function (steps) {
@@ -603,7 +608,10 @@
   S.cfg = initialConfig();
   S.lang = pickLang(S.cfg);
   navrow.init();
-  $('brand').addEventListener('click', function (e) { e.preventDefault(); spy.goTo(HOME_ID, false); });
+  $('brand').addEventListener('click', function (e) {
+    if (S.cfg.brand.href) return;                // a page under the home page: the brand leads home
+    e.preventDefault(); spy.goTo(HOME_ID, false);
+  });
   chrome.render();
   fit.attach();
   spy.refresh();

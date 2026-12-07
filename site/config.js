@@ -30,7 +30,7 @@
             navOverflow: 'nav-row',
             ladder: ['nav-tight', 'nav-short', 'nav-overflow', 'link-icon', 'brand-version',
                      'secondary-to-drawer', 'controls-tight', 'brand-dept', 'brand-short', 'brand-ellipsis', 'brand-mark'],
-            brand: { minVisibleChars: 8 },
+            brand: { minVisibleChars: 8, href: '' },   // href: where the brand leads; '' = the top of this page
             mobileFloor: null,
             version: { text: R.release || '', header: true, footer: true },
             footer: { show: true, repo: repo, contact: contact ? 'mailto:' + contact : '', license: repo + '/blob/main/LICENSE-CONTENT.md' },
@@ -57,6 +57,15 @@
                     { id: 'make', label: 'سازندگان', short: 'سازندگان' }
                 ]
             }
+        },
+        // the reader (read.html): what differs from the chrome above, and its words
+        reader: {
+            page: 'read.html', start: 'G01',
+            chrome: { brand: { href: 'index.html' } },
+            fa: { topLink: 'آغاز صفحه', home: 'خانه', path: 'جای این صفحه', prev: 'قبلی', next: 'بعدی', contents: 'فهرست این جزوه',
+                  lessons: 'درس‌ها', sections: 'بخش‌ها', after: 'پس از درس‌ها', series: 'جزوه‌های این سری', files: 'دریافت این جزوه',
+                  print: 'چاپ', handbookPage: 'آغاز و فهرست جزوه', turn: 'صفحهٔ قبل و بعد',
+                  missing: 'این صفحه پیدا نشد. از فهرست جزوه‌ها شروع کن.' }
         },
         // header actions, one list: primary never leaves the header; secondary may move into the drawer
         actions: [

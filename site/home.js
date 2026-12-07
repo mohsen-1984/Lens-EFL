@@ -60,6 +60,7 @@
     if (h.level && h.level !== '—') meta += '، سطح ' + h.level;
     td.innerHTML = '<div class="hb-title">' + esc(h.title.fa) + '<span class="en">' + esc(h.title.en) + '</span></div><div class="hb-meta">' + esc(meta) + '</div>';
     var f = document.createElement('div'); f.className = 'files';
+    f.appendChild(link(SITE.reader.page + '?u=' + h.id, 'بخوان', 'read'));
     f.appendChild(link(DL + stem + '.md', 'Markdown'));
     f.appendChild(link(DL + stem + '.pdf', 'PDF'));
     f.appendChild(link(DL + stem + '.docx', 'Word'));
