@@ -1561,7 +1561,7 @@ Wait for my sentences.
 | کد | غلط | درست | چرا |
 |---|---|---|---|
 | `G-53` | *Because I was tired, so I went home.* | یکی از دو تا | فارسی هر دو را با هم می‌آورد |
-| `G-54` | *I was tired, I went home.* | *…**, so** I went home.* | ویرگول به‌تنهایی کافی نیست |
+| `G-54` | *I was tired, I went home.* | *I was **tired, so** I went home.* | ویرگول به‌تنهایی کافی نیست |
 | `G-55` | *I went home, and slept.* | *I went home **and** slept.* | ویرگول اضافه، چون فاعل تکرار نشده |
 
 `G-53` بهترین نمونهٔ نوع **در انگلیسی نیست** در این جزوه است: فارسی ابزاری دارد (جفت «چون… به همین دلیل») که انگلیسی آن را زائد می‌داند.

@@ -6,6 +6,7 @@
 | Source Serif 4 | متن انگلیسی صفحهٔ وب | SIL Open Font License 1.1 | Adobe |
 | JetBrains Mono | پرامپت‌ها و کد در صفحهٔ وب آینده | SIL Open Font License 1.1 | JetBrains |
 | Lucide | نام نمادها در داده؛ صفحهٔ وب آینده | ISC | Lucide contributors |
+| marked | `vendor/marked.umd.min_18.0.14.js`: Markdown به HTML برای خوانندهٔ وب | MIT | Christopher Jeffrey و MarkedJS |
 | CMU Pronouncing Dictionary | `data/cmudict-subset.js`، فقط برای وارسی تلفظ | سبک BSD؛ متن کامل مجوز در سر همان فایل | Carnegie Mellon University |
 
 حق قلم وزیرمتن از آنِ زنده‌یاد صابر راستی‌کردار است. فایل‌های PDF و Word قلم را در خود دارند، همان‌طور که SIL Open Font License بازتوزیع آن را همراه سند اجازه می‌دهد؛ متن مجوز در [مخزن وزیرمتن](https://github.com/rastikerdar/vazirmatn) است.
