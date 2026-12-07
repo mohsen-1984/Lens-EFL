@@ -83,6 +83,39 @@
       group(T.after, of(function (u) { return u.type !== 'lesson' && u.type !== 'section'; }));
   }
 
+  /* ── the paired path (D-042): the rail beside the text, the same in the drawer on a narrow screen; the partner
+        under the title; the next step of the walk at the end ── */
+  var path = H.path(files), fill = function (t, n) { return t.replace('{n}', n); };
+  var node = function (s, dom, text) {
+    return '<a class="rail__' + s.toLowerCase() + '" href="' + url(dom) + '"' + (dom === page.dom ? ' aria-current="page"' : '') + '><span class="sr-only">' + esc(T[s]) + ': </span>' + esc(text) + '</a>';
+  };
+  var row = null;
+  path.stages.forEach(function (s) { s.rows.forEach(function (r) { if (r.g.dom === page.dom || r.p.dom === page.dom) row = r; }); });
+  function rail() {
+    return '<p class="rail__key"><span class="rail__g">' + esc(T.G) + '</span><span class="rail__p">' + esc(T.P) + '</span></p><p class="rail__note">' + esc(T.railNote) + '</p>' +
+      path.stages.map(function (s) {
+        var open = row ? s.rows.indexOf(row) >= 0 : s.g.n === hb.n;
+        return '<details' + (open ? ' open' : '') + '><summary>' + esc(fill(T.stage, s.g.n)) + (s.rows.length ? ' <small>' + s.rows[0].n + ' تا ' + s.rows[s.rows.length - 1].n + '</small>' : ' <small>' + esc(T.foundations) + '</small>') + '</summary><ol>' +
+          '<li class="rail__books"><b aria-hidden="true"></b>' + node('G', s.g.id, s.g.title.fa) + node('P', s.p.id, s.p.title.fa) + '</li>' +
+          s.rows.map(function (r) {
+            return '<li' + (r === row ? ' class="is-here"' : '') + '><b>' + r.n + '</b>' + node('G', r.g.dom, plain(r.g.title.fa)) + node('P', r.p.dom, plain(r.p.title.fa)) + '</li>';
+          }).join('') + '</ol></details>';
+      }).join('');
+  }
+  function plain(md) { return md.replace(/[*`]/g, ''); }
+  // any page of the walk by its id: { dom, fa }
+  function named(dom) {
+    var a = dom && find(dom);
+    if (!a) return null;
+    if (dom === a.hb.id) return bookLink(a.hb);
+    var u = H.list(files, a.hb.id).filter(function (x) { return x.dom === dom; })[0];
+    return u && { dom: dom, fa: u.type === 'lesson' ? fill(T.lesson[dom[0]], u.n) + ': ' + plain(u.title.fa) : u.label.fa + ' (' + R.coverData(files, a.hb.id).kicker.fa + ')' };
+  }
+  var other = page.dom[0] === 'G' ? 'P' : 'G', mate = row && named(row[other.toLowerCase()].dom);
+  var partner = mate ? '<p class="partner partner--' + other.toLowerCase() + '">' + esc(T.partner[other]) + ': <a href="' + url(mate.dom) + '">' + esc(mate.fa) + '</a></p>' : '';
+  var here = path.order.indexOf(page.dom), step = here >= 0 ? named(path.order[here + 1]) : null;
+  if (step && next && step.dom === next.dom) step = null;         // the same as "next"
+
   /* ── the page ── */
   var turn = function (x, cls, label) { return x ? '<a class="' + cls + '" rel="' + cls + '" href="' + url(x.dom) + '"><small>' + esc(label) + '</small>' + esc(x.fa) + '</a>' : '<span></span>'; };
   var parts = page.parts.map(function (p) {              // the id moves from the heading to its section: the chrome's spy reads sections
@@ -92,11 +125,15 @@
 
   ['dark', 'hero', 'number', 'title', 'soft', 'current'].forEach(function (c) { main.style.setProperty('--cover-' + c, col[c]); });
   main.className = 'reader';
-  main.innerHTML = '<div class="hero" id="top">' + crumbs + band + steps + links +
-    (own ? '' : '<h1 class="unit-title" tabindex="-1">' + page.headingHtml + '</h1>') + '</div>' +
+  main.innerHTML = '<aside class="rail" aria-label="' + esc(T.rail) + '"><h2>' + esc(T.rail) + '</h2>' + rail() + '</aside><div class="page">' +
+    '<div class="hero" id="top">' + crumbs + band + steps + links +
+    (own ? '' : '<h1 class="unit-title" tabindex="-1">' + page.headingHtml + '</h1>' + partner) + '</div>' +
     (page.lead.trim() ? '<div class="text lead">' + page.lead + '</div>' : '') +
     parts.map(function (p) { return '<section class="doc text" id="' + p.id + '">' + p.html + '</section>'; }).join('') +
-    '<nav class="turn" aria-label="' + esc(T.turn) + '">' + turn(prev, 'prev', T.prev) + turn(next, 'next', T.next) + '</nav>';
+    '<nav class="turn" aria-label="' + esc(T.turn) + '">' + (step ? '<a class="step-next" href="' + url(step.dom) + '"><small>' + esc(T.step) + '</small>' + esc(step.fa) + '</a>' : '') + turn(prev, 'prev', T.prev) + turn(next, 'next', T.next) + '</nav></div>';
+  document.getElementById('drawerPath').innerHTML = '<details class="rail"><summary>' + esc(T.rail) + '</summary>' + rail() + '</details>';
+  var side = main.querySelector('.rail'), now = side.querySelector('.is-here') || side.querySelector('[aria-current]');
+  if (now) side.scrollTop = now.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 3;
   document.getElementById('print').addEventListener('click', function () { window.print(); });
   document.title = (own ? cover.kicker.fa + ': ' + cover.title.fa : page.heading.fa) + ' · ' + cover.brand.fa + ' — ' + cover.brand.en;
 

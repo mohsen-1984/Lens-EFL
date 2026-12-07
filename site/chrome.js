@@ -397,7 +397,7 @@
     function setInert(on) { inertTargets().forEach(function (n) { if (n) n.inert = on; }); }
     function focusables() {
       var list = Array.prototype.filter.call(
-        dlg.querySelectorAll('a[href], button:not([disabled])'),
+        dlg.querySelectorAll('a[href], button:not([disabled]), summary'),
         function (n) { return n.offsetParent !== null || n.getClientRects().length; });
       return isModal() ? list : [btn].concat(list);
     }
