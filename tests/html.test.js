@@ -76,6 +76,24 @@ const E = s => '<span class="en" lang="en" dir="ltr">' + s + '</span>';
   ['Where are you from?', '<p lang="en" dir="ltr">Where are you from?</p>', 'an English block is LTR']
 ].forEach(c => { const got = page(c[0]); say(got === c[1], c[2] + ': ' + got); });
 
+// the paired path (D-042): lesson n with lesson n, the pronunciation handbook never ahead; the walk takes each lesson once
+const path = EFLHtml.path(EFL.files), rows = path.stages.flatMap(s => s.rows), bookOf = id => +(reg.catalog.flatMap(s => s.handbooks).find(h => (h.lessons || []).some(l => l.id === id)) || {}).n;
+say(rows.length === 29 && rows.every(r => r.g.n === r.n && r.p.n === r.n), 'the path does not pair the 29 lessons by number');
+rows.forEach(r => say(bookOf(r.p.id) <= bookOf(r.g.id), r.p.id + ' is from a later handbook than ' + r.g.id));
+say(new Set(path.order).size === path.order.length, 'the walk repeats a page');
+say(path.order.filter(d => /^[GP]-L/.test(d)).join() === rows.flatMap(r => [r.g.dom, r.p.dom]).join(), 'the walk is not grammar n, pronunciation n');
+{ // a grammar lesson without its partner is caught
+  const P = reg.catalog.find(s => s.series === 'P').handbooks[4], saved = P.lessons; let threw = false;
+  P.lessons = saved.slice(0, -1); try { EFLHtml.path(EFL.files); } catch (e) { threw = /no pronunciation lesson 29/.test(e.message); } P.lessons = saved;
+  say(threw, 'a lesson without a partner is not caught');
+}
+// every sound note links exactly the lessons of P00's soundMap
+EFL.files.P00.soundMap.forEach(m => {
+  const hb = reg.catalog[0].handbooks.find(h => (h.lessons || []).some(l => l.id === m.g)), u = EFLHtml.page(EFL.files, hb.id, EFLHtml.domId(m.g));
+  const got = (u.parts.map(p => p.html).join('').match(/href="\?u=[^"]+/g) || []).map(x => x.slice(9));
+  say(got.join() === m.p.map(EFLHtml.domId).join(), m.g + ': sound note links ' + got + ', not ' + m.p);
+});
+
 // read.html loads every data file a handbook needs
 const tags = require('fs').readFileSync(require('path').join(__dirname, '../read.html'), 'utf8').match(/data\/[^"]+\.js/g) || [];
 reg.files.filter(f => f.status === 'ready' && !/schema|reference|baseline/.test(f.kind || '') && f.path !== 'ids-baseline.js').forEach(f => (f.paths || [f.path]).forEach(p => say(tags.includes('data/' + p), 'read.html does not load data/' + p)));

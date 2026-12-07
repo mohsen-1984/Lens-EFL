@@ -101,6 +101,17 @@ async function everyUnit() {
       const r = await page.send('Page.printToPDF', { preferCSSPageSize: false, paperWidth: 8.27, paperHeight: 11.69, printBackground: false });
       fs.writeFileSync(path.join(SHOTS, 'print-' + u + '.pdf'), Buffer.from(r.result.data, 'base64'));
     }
+    // the rail: beside the text on a wide screen, in the drawer on a phone; the partner and the next step
+    await go('G-L08');
+    const look = () => page.evaluate(`({ side: !!document.querySelector('main > .rail').getClientRects().length, drawer: getComputedStyle(document.getElementById('drawerPath')).display !== 'none',
+      here: document.querySelectorAll('main > .rail .is-here').length, mate: document.querySelector('.partner a').search, step: document.querySelector('.step-next').search })`);
+    const wide = await look();
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true }); await sleep(300);
+    const phone = await look();
+    if (!wide.side || wide.drawer || phone.side || !phone.drawer || wide.here !== 1) fail('the rail is not in its place: ' + JSON.stringify([wide, phone]));
+    if (wide.mate !== '?u=P-L08' || wide.step !== '?u=P-L08') fail('lesson 8 does not lead to its partner: ' + JSON.stringify(wide));
+    await page.evaluate('NavChrome.drawer.open(); document.querySelector("#drawerPath > details").open = true; true'); await sleep(500);
+    if (SHOTS) fs.writeFileSync(path.join(SHOTS, 'read-drawer-390.png'), Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64'));
     const errs = page.errors.filter(e => !/net::ERR_/.test(e));
     if (errs.length) fail('page errors in the reader:\n  ' + errs.slice(0, 5).join('\n  '));
   } finally { page.close(); }

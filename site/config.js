@@ -65,6 +65,8 @@
             fa: { topLink: 'آغاز صفحه', home: 'خانه', path: 'جای این صفحه', prev: 'قبلی', next: 'بعدی', contents: 'فهرست این جزوه',
                   lessons: 'درس‌ها', sections: 'بخش‌ها', after: 'پس از درس‌ها', series: 'جزوه‌های این سری', files: 'دریافت این جزوه',
                   print: 'چاپ', handbookPage: 'آغاز و فهرست جزوه', turn: 'صفحهٔ قبل و بعد',
+                  rail: 'مسیر درس‌ها', railNote: 'یک درس گرامر، بعد درس تلفظ هم‌شماره', G: 'گرامر', P: 'تلفظ', stage: 'جزوهٔ {n}', foundations: 'مبانی',
+                  partner: { G: 'همتای گرامر', P: 'همتای تلفظ' }, lesson: { G: 'درس گرامر {n}', P: 'درس تلفظ {n}' }, step: 'قدم بعد در مسیر',
                   missing: 'این صفحه پیدا نشد. از فهرست جزوه‌ها شروع کن.' }
         },
         // header actions, one list: primary never leaves the header; secondary may move into the drawer
