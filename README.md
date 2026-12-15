@@ -73,7 +73,7 @@ lens-efl/              ریشهٔ GitHub Pages (main، پوشهٔ /)
 ├── styles/            CSS صفحه‌ها بر پایهٔ token
 ├── data/              تنها منبع محتوا، به‌علاوهٔ زیرمجموعهٔ CMUdict
 ├── out/               جزوه‌ها و سندهای قاعدهٔ ساخته‌شده
-├── assets/brand/      نشان: روشن، تیره، favicon
+├── assets/brand/      نشان (کاشی) و favicon
 ├── tools/             اجرای build با Node: check.js, render.js, headless-build.js
 ├── docs/              نقشهٔ راه، کارهای باز، تصمیم‌ها، چک‌لیست انتشار
 └── .github/           وارسی خودکار و قالب PR

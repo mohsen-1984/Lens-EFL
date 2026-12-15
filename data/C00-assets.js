@@ -9,7 +9,7 @@ EFL.files['C00A'] = {
   id: 'C00A',
   kind: 'assets',
   file: 'C00-assets',
-  version: '1.4.0',
+  version: '1.5.0',
   updated: '2026-10-07',
   title: { fa: 'نشان‌ها و تصویرها', en: 'Marks & Images' },
   audienceNote: 'سند کاری برای نویسنده و ویراستار، نه برای فراگیر',
@@ -56,7 +56,7 @@ EFL.files['C00A'] = {
     { id: 'HO.digits', where: ['Word', 'Kelk'], text: 'رقم‌ها لاتین می‌مانند (`C.TYP.01`)؛ اگر Word یا قلم آن‌ها را فارسی نشان داد، تنظیم «Numeral» سند را روی Context یا Arabic بگذار، نه Hindi.' },
     { id: 'HO.font', where: ['Word', 'Kelk'], text: 'قلم کل سند Vazirmatn؛ پرامپت‌ها هم، چون Word قلم کد جدا ندارد.' },
     { id: 'HO.progress', where: ['Word', 'وب'], text: 'رنگ نویسه‌های نوار پیشرفت از جدول «نوار پیشرفت» همین سند؛ خانهٔ جاری پررنگ است و در Markdown هم پررنگ می‌آید.' },
-    { id: 'HO.logo', where: ['Word', 'Kelk', 'وب'], text: 'نشان سربرگ همان `logo` (نسخهٔ روشن) است، 48 پیکسل، در Word حدود 1.3 سانتی‌متر؛ SVG است و Kelk مستقیم می‌پذیرد. در وب favicon از `favicon` می‌آید. نشان در 32 پیکسل کاملاً خواناست و در 16 پیکسل دسته‌ها محو می‌شوند — پذیرفته‌شده.' },
+    { id: 'HO.logo', where: ['Word', 'Kelk', 'وب'], text: 'نشان سربرگ و جلد همان `logo` است، 48 پیکسل، در Word حدود 1.3 سانتی‌متر؛ SVG است و Kelk مستقیم می‌پذیرد. کاشی رنگی است، پس روی زمینهٔ روشن و تیره یکسان دیده می‌شود؛ در 16 پیکسل هم عینک خواناست.' },
     { id: 'HO.tables', where: ['Word', 'وب'], text: 'سطر سرستون جدول‌ها با `paper` و خط جدول با `line`؛ جدول نقشهٔ جزوه ستون جزوهٔ جاری را پررنگ دارد.' },
     { id: 'HO.quote', where: ['Word', 'وب'], text: 'نقل‌قول‌ها و بلوک پرامپت روی زمینهٔ `paper`، با نوار کناری `accent` در سمت راست.' },
     { id: 'HO.marks', where: ['وب'], text: 'یک نشان برای همه‌چیز: لوگو، favicon و تصویر کوچک بالای سربرگ. نشان متنی یا نشان جدا برای سری‌ها نداریم؛ اگر در اپ نشانهٔ سری لازم شد، فقط رنگ عوض می‌شود، نه شکل، و favicon همیشه نسخهٔ اصلی می‌ماند.' }
@@ -65,20 +65,14 @@ EFL.files['C00A'] = {
     logo: {
       alt: 'نشان Lens EFL',
       file: 'assets/brand/lens-efl-mark.svg',
-      note: 'نسخهٔ روشن — قاب سرمه‌ای `#1D2B45`، عدسی سبز-آبی `#1FA3A0`. تنها نشان مجموعه: بالای سربرگ هر دو سری، در README و هر جای روشن. دو عدسیِ هم‌پوشان فارسی و انگلیسی‌اند و هم‌پوشانیِ سبز-آبی جایی است که به هم می‌رسند. بازطراحی یا تغییر سبک ممنوع.',
-      svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" width=\"48\" height=\"48\" role=\"img\" aria-label=\"Lens EFL\"><path d=\"M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z\" fill=\"#1FA3A0\"/><g fill=\"none\" stroke=\"#1D2B45\" stroke-width=\"4\" stroke-linecap=\"round\"><circle cx=\"16.5\" cy=\"23.25\" r=\"11\"/><circle cx=\"31.5\" cy=\"23.25\" r=\"11\"/><path d=\"M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75\"/></g></svg>\n'
-    },
-    'logo.dark': {
-      alt: 'نشان Lens EFL — نسخهٔ تیره',
-      file: 'assets/brand/lens-efl-mark-dark.svg',
-      note: 'نسخهٔ تیره — قاب استخوانی `#F2F1EC`، عدسی `#2BB8B4`. فقط روی زمینهٔ تیره. جزوه‌ها همیشه نسخهٔ روشن را به کار می‌برند.',
-      svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" width=\"48\" height=\"48\" role=\"img\" aria-label=\"Lens EFL\"><path d=\"M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z\" fill=\"#2BB8B4\"/><g fill=\"none\" stroke=\"#F2F1EC\" stroke-width=\"4\" stroke-linecap=\"round\"><circle cx=\"16.5\" cy=\"23.25\" r=\"11\"/><circle cx=\"31.5\" cy=\"23.25\" r=\"11\"/><path d=\"M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75\"/></g></svg>\n'
+      note: 'کاشی گوشه‌گرد Ocean Teal `#0F5560` با عینک سفید و هم‌پوشانی Coral `#FF6A4D` (D-045). تنها نشان مجموعه، یکی برای زمینهٔ روشن و تیره: بالای سربرگ و جلد هر دو سری، README، سایت و favicon. دو عدسی دو زبان‌اند و هم‌پوشانی جایی است که فارسی کمک می‌کند انگلیسی دیده شود. بازطراحی یا تغییر رنگ فقط با تصمیم تازه.',
+      svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" width=\"48\" height=\"48\" role=\"img\" aria-label=\"Lens EFL\"><rect width=\"48\" height=\"48\" rx=\"11\" fill=\"#0F5560\"/><g transform=\"matrix(.8 0 0 .8 4.8 4.8)\"><path d=\"M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z\" fill=\"#FF6A4D\"/><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.6\" stroke-linecap=\"round\"><circle cx=\"16.5\" cy=\"23.25\" r=\"11\"/><circle cx=\"31.5\" cy=\"23.25\" r=\"11\"/><path d=\"M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75\"/></g></g></svg>'
     },
     favicon: {
       alt: 'favicon Lens EFL',
       file: 'assets/brand/favicon.svg',
-      note: 'نسخهٔ تطبیقی برای اپ و صفحهٔ وب؛ با `prefers-color-scheme` به رنگ‌های تیره می‌رود. پیوند: `<link rel="icon" href="favicon.svg" type="image/svg+xml">`. Word و نمایشگرهای Markdown CSS درونی آن را نادیده می‌گیرند، پس در جزوه به کار نمی‌رود.',
-      svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><style>.lens{fill:#1FA3A0}.frame{stroke:#1D2B45}@media (prefers-color-scheme:dark){.lens{fill:#2BB8B4}.frame{stroke:#F2F1EC}}</style><path d=\"M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z\" class=\"lens\"/><g class=\"frame\" fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\"><circle cx=\"16.5\" cy=\"23.25\" r=\"11\"/><circle cx=\"31.5\" cy=\"23.25\" r=\"11\"/><path d=\"M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75\"/></g></svg>\n'
+      note: 'همان نشان، بی برچسب دسترسی‌پذیری؛ کاشی در هر دو تم مرورگر خواناست، پس نسخهٔ تطبیقی لازم نیست. پیوند: `<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">`.',
+      svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"11\" fill=\"#0F5560\"/><g transform=\"matrix(.8 0 0 .8 4.8 4.8)\"><path d=\"M24 15.2A11 11 0 0 1 24 31.3A11 11 0 0 1 24 15.2Z\" fill=\"#FF6A4D\"/><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.6\" stroke-linecap=\"round\"><circle cx=\"16.5\" cy=\"23.25\" r=\"11\"/><circle cx=\"31.5\" cy=\"23.25\" r=\"11\"/><path d=\"M6.2 19.45L2.5 13.75M41.8 19.45L45.5 13.75\"/></g></g></svg>'
     }
   }
 };

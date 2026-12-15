@@ -24,6 +24,19 @@
   display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto;
 }
 .mark svg.logo { width: 34px; height: 34px; display: block; }
+/* the header's mark is a button: what the logo means, in a card under it (hover, focus, or a click that pins it) */
+.mark-wrap { position: relative; display: inline-flex; flex: none; }
+button.brand__mark { border: 0; padding: 0; margin: 0; background: none; cursor: help; border-radius: 10px; }
+.mark-tip {
+  position: absolute; inset-block-start: calc(100% + 10px); inset-inline-start: 0; z-index: calc(var(--z-header) + 1);
+  width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-bg); box-shadow: var(--shadow-overlay);
+  font-size: var(--text-sm); line-height: 1.85; font-weight: 400;
+  display: none; pointer-events: none;      /* display, not visibility: a hidden card must not widen the header row */
+}
+.mark-tip::before { content: ''; position: absolute; inset-block-start: -6px; inset-inline-start: 11px; border: 6px solid transparent; border-block-start: 0; border-block-end-color: var(--color-text); }
+@keyframes lens-tip-in { from { opacity: 0; transform: translateY(-4px); } }
+.brand__mark:hover + .mark-tip, .brand__mark:focus-visible + .mark-tip, .mark-wrap[data-open="on"] .mark-tip { display: block; animation: lens-tip-in var(--t-fast) ease-out; }
 .mark .ic { width: 19px; height: 19px; }
 .brand__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; position: relative; }
 .brand__org {
@@ -311,4 +324,3 @@ img, svg, video { max-width: 100%; }
 [dir="rtl"] .toast { transform: translateX(50%); }
 .toast.show { opacity: 1; }
 
-.site-footer .logo g { stroke: var(--footer-strong); }
