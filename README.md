@@ -60,20 +60,22 @@ node tools/render.js --verify  # آیا out/ با داده یکی است؟
 
 ```
 lens-efl/              ریشهٔ GitHub Pages (main، پوشهٔ /)
-├── README.md · CHANGELOG.md · DECISIONS.md · CONTRIBUTING.md
+├── README.md · CHANGELOG.md · CONTRIBUTING.md
 ├── LICENSE            مجوز کد (MIT)
 ├── LICENSE-CONTENT.md مجوز محتوا (CC BY-SA 4.0)
 ├── THIRD_PARTY.md     قلم‌ها، نمادها و واژه‌نامهٔ تلفظ
 ├── index.html         صفحهٔ معرفی و دریافت
+├── read.html          خواندن درس‌ها روی وب
 ├── build.html         ساخت Markdown و وارسی خودکار در مرورگر
-├── lib/               renderer و checker، مشترک میان build.html، Node و خوانندهٔ وب آینده
+├── lib/               renderer و checker، مشترک میان build.html، Node و خوانندهٔ وب
 ├── vendor/            کد بیرونی با نسخهٔ ثابت (marked)
 ├── site/              اسکریپت و CSS صفحه‌ها؛ `config.js` تنها شیء تنظیمات سایت
 ├── data/              تنها منبع محتوا، به‌علاوهٔ زیرمجموعهٔ CMUdict
 ├── out/               جزوه‌ها و سندهای قاعدهٔ ساخته‌شده
 ├── assets/brand/      نشان: روشن، تیره، favicon
 ├── tools/             اجرای build با Node: check.js, render.js, headless-build.js
-└── .github/workflows/ وارسی خودکار
+├── docs/              نقشهٔ راه، کارهای باز، تصمیم‌ها، چک‌لیست انتشار
+└── .github/           وارسی خودکار و قالب PR
 ```
 
 `registry.js` سه نوع رکورد دارد:
@@ -84,7 +86,7 @@ lens-efl/              ریشهٔ GitHub Pages (main، پوشهٔ /)
 | قواعد سری — Series Conventions | `G00`, `P00` | آنچه مختص یک سری است |
 | کاتالوگ — Catalog | سری ← جزوه ← درس | Id، شماره، سطح، پلهٔ نردبان، نقش‌ها و مبحث‌های مارپیچ هر درس |
 
-مشخصات کامل (spec) همان سندهای قاعدهٔ ساخته‌شده در `out/` است: `C00-core.md`, `C00-schema.md`, `C00-assets.md`, `G00-conventions.md` و `P00-conventions.md`. چرایی تصمیم‌ها در `DECISIONS.md` ثبت می‌شود.
+مشخصات کامل (spec) همان سندهای قاعدهٔ ساخته‌شده در `out/` است: `C00-core.md`, `C00-schema.md`, `C00-assets.md`, `G00-conventions.md` و `P00-conventions.md`. چرایی تصمیم‌ها در `docs/decisions/` ثبت می‌شود، برنامهٔ نسخه‌ها در `docs/ROADMAP.md` و کارهای باز در `docs/BACKLOG.md`.
 
 ## مجوز — License
 

@@ -1,15 +1,30 @@
 # Releasing Lens EFL — checklist
 
+## Versions
+
+Lens EFL follows [Semantic Versioning 2.0.0](https://semver.org): `major.minor.patch`. The one source is `release` in
+`data/registry.js`; `node tools/check-version.js` lists every other place that shows it. Each data file's
+`meta.version` is the version of that data, separate from the release (D-034).
+
+- **major** — breaks a learner's saved progress or a record Id (an Id removed or reused);
+- **minor** — new features or content, backward compatible;
+- **patch** — backward-compatible fixes only.
+
+Refactors, documents, tests and tooling raise nothing by themselves; they ship with the next release. A published
+release is never re-uploaded under the same number: a fix after it is a patch.
+
+## The checklist
+
 Go through it top to bottom for every release (x.y.z). A step that does not apply is ticked with a word why.
 Sections 1–4 go into the release's pull request; section 5 is the owner's, click by click.
 
-## 1. Version
+### 1. Version
 
 - [ ] `data/registry.js` → `release: 'x.y.z'` and `updated: 'YYYY-MM-DD'` (the day the release is published).
 - [ ] `node tools/check-version.js` — it lists every other place that must say the same and fails until they do.
 - [ ] MAJOR if any record Id was removed or reused, or saved progress can no longer be read (`CLAUDE.md`, Versions).
 
-## 2. Content and generated files
+### 2. Content and generated files
 
 - [ ] `node tools/check.js` — 0 errors, 0 warnings; the waivers it reports are the ones intended.
 - [ ] `node tools/render.js` then `node tools/render.js --verify`.
@@ -17,20 +32,23 @@ Sections 1–4 go into the release's pull request; section 5 is the owner's, cli
 - [ ] The downloads artifact of the release PR opened by eye: one PDF and one DOCX per series at least, cover and
       first body page.
 
-## 3. Words
+### 3. Words
 
-- [ ] `CHANGELOG.md`: `## x.y.z — YYYY-MM-DD`; concise notes (what a learner or teacher notices first, then Site,
-      Downloads, Tooling), not a work log.
+- [ ] `CHANGELOG.md`: `[Unreleased]` becomes `## [x.y.z] — YYYY-MM-DD` (the day the release is published) under a
+      new empty `## [Unreleased]`; one sentence on what the release is about, then `### Added`, `### Changed`,
+      `### Fixed`, `### Removed` as needed: what a learner or teacher notices first, not a work log.
 - [ ] `README.md`: what the series holds, the downloads, the version line.
-- [ ] `TODO.md`: done rows out, new findings in, the next version's rows on top.
-- [ ] `DECISIONS.md`: every decision of the version has its D-id.
+- [ ] `docs/ROADMAP.md`: the released version's section out, the next one marked «next»; `docs/BACKLOG.md`: done
+      rows out, new findings in.
+- [ ] `docs/decisions/`: every decision of the version has its record and its row in the index.
+- [ ] The pull request is `chore(release): x.y.z`, in the version's milestone.
 - [ ] The release notes below, in the release PR's description, ready to paste.
 
-## 4. Checks
+### 4. Checks
 
 - [ ] A pull request to `main` with every CI check green.
 
-## 5. Publishing (the owner)
+### 5. Publishing (the owner)
 
 **Publish only after the release PR is merged.** Until then `main` and the site still show the old version. The
 assistant asks for publishing in one message of its own, after that merge.
