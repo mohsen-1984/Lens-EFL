@@ -95,26 +95,6 @@
 
 <div style="page-break-after:always"></div>
 
-![نشان Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzBGNTU2MCIvPjxnIHRyYW5zZm9ybT0ibWF0cml4KC44IDAgMCAuOCA0LjggNC44KSI+PHBhdGggZD0iTTI0IDE1LjJBMTEgMTEgMCAwIDEgMjQgMzEuM0ExMSAxMSAwIDAgMSAyNCAxNS4yWiIgZmlsbD0iI0ZGNkE0RCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9nPjwvc3ZnPg==)
-
-**لنز — Lens EFL**
-
-**انگلیسی از دریچهٔ فارسی — English through the Lens of Persian**
-
-*زبانِ تازه را با زبانی که بلدی بشناس — Make sense of a new language through the one you already speak.*
-
-مجموعهٔ پنج جزوهٔ خودآموز گرامر برای نوجوانان فارسی‌زبان — سطح A1 تا A2+
-
-A five-handbook self-study grammar series for Persian-speaking teenagers — CEFR A1–A2+
-
-*نسخهٔ 1.1.0 — Release 1.1.0 (2026-12-07)*
-
-| **جزوهٔ 1** | جزوهٔ 2 | جزوهٔ 3 | جزوهٔ 4 | جزوهٔ 5 |
-|---|---|---|---|---|
-| **▓▓▓▓▓ ◀** | ░░░░░ | ░░░░░ | ░░░░░ | ░░░░░ |
-
----
-
 # جزوهٔ گرامر 1: مبانی و نقشهٔ راه — Grammar Handbook 1: Foundations & Learning Path
 
 این جزوه، درس نیست. نقشه است.

@@ -9,7 +9,7 @@ EFL.files['C00A'] = {
   id: 'C00A',
   kind: 'assets',
   file: 'C00-assets',
-  version: '1.5.0',
+  version: '1.6.0',
   updated: '2026-10-07',
   title: { fa: 'نشان‌ها و تصویرها', en: 'Marks & Images' },
   audienceNote: 'سند کاری برای نویسنده و ویراستار، نه برای فراگیر',
@@ -48,13 +48,13 @@ EFL.files['C00A'] = {
     { id: 'future', glyph: '░░░░░', hex: '#B8C4C3', title: { fa: 'جلوتر', en: 'Ahead' }, bold: false, note: 'کمی تیره‌تر از `future` تا روی کاغذ سفید خوانا بماند' }
   ],
   fonts: [
-    { id: 'fa', family: 'Vazirmatn', use: 'همهٔ متن فارسی و انگلیسی جزوه در PDF و Word ساختهٔ Kelk (قلم پیش‌فرض Kelk)؛ در وب برای فارسی', where: ['Word', 'PDF', 'Kelk', 'وب'], note: 'در PDF و Word جاسازی می‌شود، پس نصبش لازم نیست؛ Tahoma نه' },
-    { id: 'en', family: 'Source Serif 4', use: 'متن انگلیسی در صفحهٔ وب', where: ['وب'], note: 'زیرمجموعهٔ خودمیزبان' },
+    { id: 'fa', family: 'Sahel', use: 'همهٔ متن فارسی و انگلیسی جزوه در PDF و Word ساختهٔ Kelk؛ در وب برای فارسی (D-046)', where: ['Word', 'PDF', 'Kelk', 'وب'], note: 'در PDF و Word جاسازی می‌شود و در وب از `assets/fonts/` می‌آید، پس نصبش لازم نیست؛ Tahoma نه' },
+    { id: 'en', family: 'Source Serif 4', use: 'متن انگلیسی در صفحهٔ وب', where: ['وب'], note: 'فعلاً از Google Fonts؛ زیرمجموعهٔ خودمیزبان در 1.4.0' },
     { id: 'mono', family: 'JetBrains Mono', use: 'پرامپت‌ها، کد و Idها در صفحهٔ وب', where: ['وب'], note: 'زیرمجموعهٔ خودمیزبان' }
   ],
   handoff: [
     { id: 'HO.digits', where: ['Word', 'Kelk'], text: 'رقم‌ها لاتین می‌مانند (`C.TYP.01`)؛ اگر Word یا قلم آن‌ها را فارسی نشان داد، تنظیم «Numeral» سند را روی Context یا Arabic بگذار، نه Hindi.' },
-    { id: 'HO.font', where: ['Word', 'Kelk'], text: 'قلم کل سند Vazirmatn؛ پرامپت‌ها هم، چون Word قلم کد جدا ندارد.' },
+    { id: 'HO.font', where: ['Word', 'Kelk'], text: 'قلم کل سند Sahel؛ پرامپت‌ها هم، چون Word قلم کد جدا ندارد.' },
     { id: 'HO.progress', where: ['Word', 'وب'], text: 'رنگ نویسه‌های نوار پیشرفت از جدول «نوار پیشرفت» همین سند؛ خانهٔ جاری پررنگ است و در Markdown هم پررنگ می‌آید.' },
     { id: 'HO.logo', where: ['Word', 'Kelk', 'وب'], text: 'نشان سربرگ و جلد همان `logo` است، 48 پیکسل، در Word حدود 1.3 سانتی‌متر؛ SVG است و Kelk مستقیم می‌پذیرد. کاشی رنگی است، پس روی زمینهٔ روشن و تیره یکسان دیده می‌شود؛ در 16 پیکسل هم عینک خواناست.' },
     { id: 'HO.tables', where: ['Word', 'وب'], text: 'سطر سرستون جدول‌ها با `paper` و خط جدول با `line`؛ جدول نقشهٔ جزوه ستون جزوهٔ جاری را پررنگ دارد.' },

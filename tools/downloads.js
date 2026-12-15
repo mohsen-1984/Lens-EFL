@@ -2,7 +2,8 @@
 /**
  * Build the downloads: for each of the ten handbooks its Markdown (out/, as it is), its PDF and its DOCX, made by
  * Kelk's own page in headless Chrome — the same path as a person pressing Export in Kelk, so the DOCX carries its
- * fonts (Kelk's Settings → Fonts → Embed) and the PDF its own. Kelk's defaults stay, except the header and footer:
+ * fonts (Kelk's Settings → Fonts → Embed) and the PDF its own. Kelk's defaults stay, except the font (Sahel, D-046)
+ * and the header and footer:
  * Kelk's custom mode with EFLRender.pageFrame (designed tables and the cover section are on by default).
  *
  *   node tools/downloads.js --kelk <unpacked Kelk folder> [--out dist]
@@ -29,7 +30,8 @@ async function main() {
     // Kelk opens its own sample document first; wait for it, then for the page to settle
     if (!await page.until('!!(window.Kelk && Kelk.exporter && Kelk.editor && Kelk.store && Kelk.editor.value().length > 0)', 60000)) throw new Error('Kelk did not start');
     await sleep(1500);
-    const version = await page.evaluate('(window.BuilderBase && BuilderBase.version) || ""');
+    // the app's version (from 3.13.0 the library has its own, BuilderBase.version)
+    const version = await page.evaluate('(window.Kelk && Kelk.config && Kelk.config.version) || (window.BuilderBase && BuilderBase.version) || ""');
     if (version !== pin.version) throw new Error('Kelk says ' + version + ', tools/kelk.json pins ' + pin.version);
     const chrome = await page.evaluate('navigator.userAgent.match(/Chrome\\/[\\d.]+/)[0]');
     console.log('Kelk ' + version + ' · ' + chrome);
@@ -44,6 +46,9 @@ async function main() {
       };
       Kelk.ui.toast = function (m, kind) { window.__lens.toasts.push({ kind: kind || '', text: String(m) }); };
       Kelk.store.set('headerFooter.mode', 'custom');
+      Kelk.store.set('fonts.bidi', 'Sahel');          // D-046; Latin from Sahel itself, embedded in the DOCX
+      Kelk.store.set('fonts.latin', '');
+      Kelk.store.set('fonts.embed', true);
       return true; })()`);
 
     let failed = 0;
