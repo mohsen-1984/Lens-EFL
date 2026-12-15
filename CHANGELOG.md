@@ -14,6 +14,9 @@
 
 ### Changed
 
+- **قلم ساحل (Sahel)** در سایت، PDF و Word؛ قلم سایت حالا در خود مخزن است، نه Google Fonts (D-046).
+- **جزوه‌ها پس از جلد** مستقیم با عنوان خودشان شروع می‌شوند؛ سربرگی که جلد را تکرار می‌کرد حذف شد (D-046).
+- **Kelk 3.14.1** برای ساخت PDF و Word.
 - **طراحی تازه بر پایهٔ token:** رنگ‌های 60-30-10 (روشن: Fog Grey، Ocean Teal، Coral؛ تیره: Ink Navy، Mint، Coral روشن)، ستون متن روشن‌تر از صفحه، پانویس Ocean Teal، حلقهٔ focus پررنگ‌تر، رعایت «حرکت کمتر» سیستم. CSS در `styles/` و اسکریپت‌ها در `scripts/` (D-044).
 - **شعار صفحهٔ خانه** همان عبارت جزوه‌ها: «انگلیسی از دریچهٔ فارسی».
 - **سندهای روند کار، مثل Kelk:** `CONTRIBUTING.md` قاعده‌های کار؛ `docs/ROADMAP.md` و `docs/BACKLOG.md` به‌جای `TODO.md`؛ `docs/decisions/` یک پرونده برای هر تصمیم به‌جای `DECISIONS.md`؛ این فایل به شکل Keep a Changelog؛ قالب PR و عنوان‌های Conventional Commits (D-043).
