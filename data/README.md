@@ -1,7 +1,7 @@
 # data/
 
 The only source of content. Every handbook, rule document and index is generated from these files; edit nothing in
-`out/` by hand. See [`CONTRIBUTING.md`](../CONTRIBUTING.md) (Persian) for the authoring rules.
+`out/` by hand. See [`CONTRIBUTING.md`](../CONTRIBUTING.md), *Content*, for the authoring rules.
 
 - `registry.js` — the central index: the Series Bible (`C00-*`), the series conventions (`G00`, `P00`) and the catalog
   (series → handbook → lesson). `release` here is the one source of the release number.
