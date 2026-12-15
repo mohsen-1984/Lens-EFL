@@ -9,8 +9,18 @@ main h1:focus,main h2:focus,main h3:focus,main h4:focus{outline:none}
 
 /* where this page is */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .5rem;font-size:.9rem;color:var(--color-text-muted);margin-bottom:.9rem}
-.crumbs > * + *:not(button)::before{content:"‹";display:inline-block;margin-inline-end:.5rem;color:var(--color-text-muted)}
-.print{margin-inline-start:auto;font:600 .88rem var(--font-fa);color:var(--color-primary);border:1px solid var(--color-border);border-radius:999px;padding:.25rem .95rem}
+.crumbs > * + *:not(button):not(.tools)::before{content:"‹";display:inline-block;margin-inline-end:.5rem;color:var(--color-text-muted)}
+.tools{margin-inline-start:auto;display:inline-flex;align-items:center;gap:var(--space-2)}
+.size{display:inline-flex;border:1px solid var(--color-border-strong);border-radius:var(--radius-pill);overflow:hidden}
+.size button{font:700 .85rem var(--font-en);min-width:2.4rem;min-height:30px;color:var(--color-primary);direction:ltr}
+.size button + button{border-inline-start:1px solid var(--color-border)}
+.size button:hover:not(:disabled){background:var(--color-surface-tint)}
+.size button:disabled{color:var(--color-text-muted);cursor:default;opacity:.55}
+section.doc.text,.text.lead,.hero .unit-title{font-size:calc(1em * var(--reader-scale, 1))}
+.report{margin:var(--space-6) 0 var(--space-4);font-size:var(--text-sm)}
+.report a{color:var(--color-text-muted)}
+.report a:hover{color:var(--color-primary)}
+.print{font:600 .88rem var(--font-fa);color:var(--color-primary);border:1px solid var(--color-border);border-radius:999px;padding:.25rem .95rem}
 .print:hover{border-color:var(--color-primary)}
 
 /* the handbook header, in the cover's colors */
@@ -123,7 +133,8 @@ main > .rail{display:none}
   .page{background:none !important;box-shadow:none !important;padding:0 !important}
   html{scrollbar-gutter:auto}
   main.reader{display:block}
-  main > .rail,.partner,.site-header,.scrim,.drawer,.dotnav,.site-footer,.toast,.skip,.crumbs,.steps,.get,.turn{display:none !important}
+  main > .rail,.partner,.site-header,.scrim,.drawer,.dotnav,.site-footer,.toast,.skip,.crumbs,.steps,.get,.turn,.report{display:none !important}
+  section.doc.text,.text.lead{font-size:inherit !important}
   body{display:block;background:var(--white)}
   main{max-width:none;padding:0 !important;font-size:10.5pt;line-height:1.75}
   main a{color:inherit;text-decoration:none}

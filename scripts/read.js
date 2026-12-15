@@ -66,7 +66,8 @@
   var crumbs = '<nav class="crumbs" aria-label="' + esc(T.path) + '"><a href="index.html">' + esc(T.home) + '</a>' +
     (own ? '' : '<a href="' + url(hb.id) + '">' + esc(cover.kicker.fa) + '</a>') +
     '<span aria-current="page">' + esc(own ? cover.kicker.fa : page.heading.fa) + '</span>' +
-    '<button type="button" class="print" id="print">' + esc(T.print) + '</button></nav>';
+    '<span class="tools"><span class="size" role="group" aria-label="' + esc(T.textSize) + '"><button type="button" id="smaller" aria-label="' + esc(T.smaller) + '" title="' + esc(T.smaller) + '">A−</button><button type="button" id="larger" aria-label="' + esc(T.larger) + '" title="' + esc(T.larger) + '">A+</button></span>' +
+    '<button type="button" class="print" id="print">' + esc(T.print) + '</button></span></nav>';
   var links = own ? '<p class="get">' + esc(T.files) + ': ' + [['pdf', 'PDF'], ['docx', 'Word'], ['md', 'Markdown']].map(function (f) {
     return '<a href="' + SITE.downloads + stem + '.' + f[0] + '" lang="en">' + f[1] + '</a>';
   }).join(' · ') + '</p>' : '';
@@ -116,6 +117,25 @@
   var here = path.order.indexOf(page.dom), step = here >= 0 ? named(path.order[here + 1]) : null;
   if (step && next && step.dom === next.dom) step = null;         // the same as "next"
 
+  /* ── reading comfort: the text size, remembered; a report of a problem on this page ── */
+  function reportLink() {
+    var r = RD.report || {};
+    if (!r.email) return '';
+    var href = 'mailto:' + r.email + '?subject=' + encodeURIComponent(r.subject.replace('{id}', page.dom)) +
+      '&body=' + encodeURIComponent(T.reportBody.replace('{url}', SITE.siteUrl + url(page.dom)));
+    return '<p class="report"><a href="' + esc(href) + '">' + esc(T.report) + '</a></p>';
+  }
+  var KEY = SITE.storagePrefix + 'textSize', sizes = RD.textSizes;
+  var size = parseFloat((function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } })()) || RD.textSize;
+  if (sizes.indexOf(size) < 0) size = RD.textSize;
+  function setSize(s) {
+    size = s;
+    document.documentElement.style.setProperty('--reader-scale', s);
+    try { localStorage.setItem(KEY, String(s)); } catch (e) { /* private mode: the size lasts this page only */ }
+    var i = sizes.indexOf(s), a = document.getElementById('smaller'), b = document.getElementById('larger');
+    if (a) { a.disabled = i <= 0; b.disabled = i >= sizes.length - 1; }
+  }
+
   /* ── the page ── */
   var turn = function (x, cls, label) { return x ? '<a class="' + cls + '" rel="' + cls + '" href="' + url(x.dom) + '"><small>' + esc(label) + '</small>' + esc(x.fa) + '</a>' : '<span></span>'; };
   var parts = page.parts.map(function (p) {              // the id moves from the heading to its section: the chrome's spy reads sections
@@ -130,11 +150,14 @@
     (own ? '' : '<h1 class="unit-title" tabindex="-1">' + page.headingHtml + '</h1>' + partner) + '</div>' +
     (page.lead.trim() ? '<div class="text lead">' + page.lead + '</div>' : '') +
     parts.map(function (p) { return '<section class="doc text" id="' + p.id + '">' + p.html + '</section>'; }).join('') +
-    '<nav class="turn" aria-label="' + esc(T.turn) + '">' + (step ? '<a class="step-next" href="' + url(step.dom) + '"><small>' + esc(T.step) + '</small>' + esc(step.fa) + '</a>' : '') + turn(prev, 'prev', T.prev) + turn(next, 'next', T.next) + '</nav></div>';
+    reportLink() + '<nav class="turn" aria-label="' + esc(T.turn) + '">' + (step ? '<a class="step-next" href="' + url(step.dom) + '"><small>' + esc(T.step) + '</small>' + esc(step.fa) + '</a>' : '') + turn(prev, 'prev', T.prev) + turn(next, 'next', T.next) + '</nav></div>';
   document.getElementById('drawerPath').innerHTML = '<details class="rail"><summary>' + esc(T.rail) + '</summary>' + rail() + '</details>';
   var side = main.querySelector('.rail'), now = side.querySelector('.is-here') || side.querySelector('[aria-current]');
   if (now) side.scrollTop = now.getBoundingClientRect().top - side.getBoundingClientRect().top - side.clientHeight / 3;
   document.getElementById('print').addEventListener('click', function () { window.print(); });
+  setSize(size);
+  document.getElementById('smaller').addEventListener('click', function () { var i = sizes.indexOf(size); if (i > 0) setSize(sizes[i - 1]); });
+  document.getElementById('larger').addEventListener('click', function () { var i = sizes.indexOf(size); if (i < sizes.length - 1) setSize(sizes[i + 1]); });
   document.title = (own ? cover.kicker.fa + ': ' + cover.title.fa : page.heading.fa) + ' · ' + cover.brand.fa + ' — ' + cover.brand.en;
 
   C.nav = parts.map(function (p) { return { id: p.id, label: p.label, short: p.label }; });
