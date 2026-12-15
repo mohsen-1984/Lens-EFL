@@ -36,10 +36,10 @@ const newest = read('CHANGELOG.md').match(/^## \[(\d[^\]]*)\]/m);   // [Unreleas
 expect('CHANGELOG.md', newest && newest[1] === rel, 'newest section is ' + (newest ? newest[1] : 'missing'));
 
 // the site reads the release from the registry and writes no number of its own
-expect('site/config.js', /release: R\.release \|\| ''/.test(read('site/config.js')) && /text: R\.release \|\| ''/.test(read('site/config.js')),
+expect('scripts/config.js', /release: R\.release \|\| ''/.test(read('scripts/config.js')) && /text: R\.release \|\| ''/.test(read('scripts/config.js')),
   'must take the release (and the version badge) from registry.js, with no fallback number');
-expect('site/home.js', /rel = R\.release \|\| ''/.test(read('site/home.js')), 'must take the release from registry.js, with no fallback number');
-['index.html', 'read.html', 'site/config.js', 'site/home.js', 'site/read.js', 'site/chrome.js'].forEach(f => {
+expect('scripts/home.js', /rel = R\.release \|\| ''/.test(read('scripts/home.js')), 'must take the release from registry.js, with no fallback number');
+['index.html', 'read.html', 'scripts/config.js', 'scripts/home.js', 'scripts/read.js', 'scripts/chrome.js'].forEach(f => {
   const m = read(f).match(/\b\d+\.\d+\.\d+\b/g) || [];
   expect(f, !m.includes(rel), 'writes the release number ' + rel + ' itself');
 });

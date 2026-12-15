@@ -1,10 +1,10 @@
 /**
  * The home page's own parts, all from the data: the lens (C00's contrast types), the paired path (the catalog), the
- * download bundles and the release line. The chrome (header, drawer, spy, footer) is site/chrome.js.
+ * download bundles and the release line. The chrome (header, drawer, spy, footer) is scripts/chrome.js.
  */
 (function () {
   'use strict';
-  /* Addresses from LensSite (site/config.js): the downloads are attached to this version's GitHub release. */
+  /* Addresses from LensSite (scripts/config.js): the downloads are attached to this version's GitHub release. */
   var SITE = window.LensSite, REPO = SITE.repoUrl, DL = SITE.downloads;
   var R = (window.EFL && EFL.registry) || {}, rel = R.release || '';
   var C = (window.EFL && EFL.files && EFL.files.C00) || {};

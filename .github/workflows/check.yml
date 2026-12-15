@@ -23,6 +23,8 @@ jobs:
         run: node tests/cover.test.js
       - name: Every handbook converts to HTML for the web reader
         run: node tests/html.test.js
+      - name: The site's colors meet WCAG AA in both themes; components use tokens only
+        run: node tests/contrast.test.js
       - name: The site's pages in headless Chrome — the chrome's self-checks at 12 widths, both themes
         run: node tools/headless-site.js --shots site-shots
       - name: The site's screenshots and two printed lessons, for a look (Summary → Artifacts → site)

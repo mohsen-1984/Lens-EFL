@@ -15,7 +15,7 @@
 - **Kelk 3.14.1** برای دریافت‌ها.
 - **راحتی خواندن**: کنترل اندازهٔ متن (A−/A+)، پیوند «گزارش اشکال این صفحه» با شناسهٔ واحد، `404.html`، حلقهٔ focus روشن و رعایت prefers-reduced-motion.
 
-PRها: `feat(site)` tokens، رنگ‌ها و پوشه‌ها · `feat(brand)` لوگو و pop-over · `feat(downloads)` Kelk 3.14.1، ساحل و سربرگ · `chore(release): 1.2.0`.
+PRها: `feat(site)` tokens، رنگ‌ها و پوشه‌ها (D-044) · `feat(brand)` لوگو و pop-over · `feat(downloads)` Kelk 3.14.1، ساحل و سربرگ · `chore(release): 1.2.0`.
 
 ## 1.3.0 — تعامل و Web Speech
 

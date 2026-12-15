@@ -1,6 +1,6 @@
 /**
  * LensSite — the site's one config object: the addresses and every behaviour knob of the page chrome (navigation
- * chrome v4: header, drawer, nav-row, scroll-spy, dot-nav, footer). site/chrome.js reads only from here; change a
+ * chrome v4: header, drawer, nav-row, scroll-spy, dot-nav, footer). scripts/chrome.js reads only from here; change a
  * value here, not in the script. Classic script, loaded after data/registry.js and data/C00-core.js, before every
  * other site script.
  *
@@ -9,10 +9,11 @@
 (function (g) {
     'use strict';
     var R = (g.EFL && g.EFL.registry) || {}, C = (g.EFL && g.EFL.files && g.EFL.files.C00) || {}, H = C.header || {};
-    var repo = 'https://github.com/mohsen-1984/Lens-EFL', contact = (C.cover && C.cover.contact && C.cover.contact.email) || '';
+    var repo = 'https://github.com/mohsen-1984/Lens-EFL', kelk = 'https://mohsen-1984.github.io/kelk/', contact = (C.cover && C.cover.contact && C.cover.contact.email) || '';
     g.LensSite = {
         siteUrl: 'https://mohsen-1984.github.io/Lens-EFL/',
         repoUrl: repo,
+        kelkUrl: kelk,
         // the downloads are attached to the release of this version (.github/workflows/downloads.yml)
         downloads: repo + '/releases/download/v' + R.release + '/',
         release: R.release || '',
@@ -32,8 +33,9 @@
                      'secondary-to-drawer', 'controls-tight', 'brand-dept', 'brand-short', 'brand-ellipsis', 'brand-mark'],
             brand: { minVisibleChars: 8, href: '' },   // href: where the brand leads; '' = the top of this page
             mobileFloor: null,
-            version: { text: R.release || '', header: true, footer: true },
-            footer: { show: true, repo: repo, contact: contact ? 'mailto:' + contact : '', license: repo + '/blob/main/LICENSE-CONTENT.md' },
+            // the badge links to this version's release on GitHub
+            version: { text: R.release || '', header: true, footer: true, href: R.release ? repo + '/releases/tag/v' + R.release : '' },
+            footer: { show: true, repo: repo, kelk: kelk, creditLinks: { 'کلک (Kelk)': kelk }, contact: contact ? 'mailto:' + contact : '', license: repo + '/blob/main/LICENSE-CONTENT.md' },
             dotnav: 'auto',
             spy: { line: 0.30, offset: 16, lockMs: 1200 }
         },
@@ -44,7 +46,7 @@
                 org: (H.brand && H.brand.fa) || 'لنز', orgShort: (H.brand && H.brand.fa) || 'لنز',
                 dept: (H.title && H.title.fa) || '',
                 skip: 'پرش به محتوا', repo: 'GitHub',
-                foot: { languages: 'زبان‌ها', repo: 'کد و داده در GitHub', contact: 'تماس', license: 'مجوز محتوا (CC BY-SA 4.0)',
+                foot: { languages: 'زبان‌ها', repo: 'کد و داده در GitHub', kelk: 'PDF و Word با کلک (Kelk)', contact: 'تماس', license: 'مجوز محتوا (CC BY-SA 4.0)',
                         credits: 'لنز — Lens EFL · رایگان و آزاد · PDF و Word ساختهٔ کلک (Kelk)' },
                 aria: { home: 'خانه', openMenu: 'باز کردن منو', closeMenu: 'بستن منو', menuDialog: 'منوی ناوبری',
                         primaryNav: 'ناوبری اصلی', drawerNav: 'پیوندهای منو', sectionNav: 'ناوبری بخش‌ها',

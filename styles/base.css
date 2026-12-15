@@ -1,0 +1,35 @@
+/* The base: fonts, the reset, focus, icons, the skip link. Every value is a token of styles/tokens.css. */
+
+/* ---------- fonts: --font-fa for Persian (and the page), --font-en for English runs ---------- */
+[lang]               { font-family: var(--font-fa); }
+[lang="en"]          { font-family: var(--font-en); }
+/* letter-spacing breaks cursive joining in Arabic-script text */
+:lang(fa), :lang(ar) { letter-spacing: 0 !important; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scrollbar-gutter: stable; }            /* scroll-lock must not shift layout */
+body {
+  background: var(--color-bg); color: var(--color-text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; display: flex; flex-direction: column;
+  overflow-x: clip;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; padding: 0; }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+.ic { width: 18px; height: 18px; display: block; flex: 0 0 auto;
+      fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .ic-flip { transform: scaleX(-1); }   /* direction-aware chevrons */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+
+/* ---------- skip link ---------- */
+.skip {
+  position: fixed; inset-inline-start: 12px; inset-block-start: -80px; z-index: var(--z-skip);
+  background: var(--color-primary); color: var(--color-on-primary); padding: 10px 16px;
+  border-radius: var(--radius-sm); font-weight: 700; text-decoration: none;
+}
+.skip:focus { inset-block-start: 12px; }
+
