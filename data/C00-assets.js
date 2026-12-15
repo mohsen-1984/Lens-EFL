@@ -9,7 +9,7 @@ EFL.files['C00A'] = {
   id: 'C00A',
   kind: 'assets',
   file: 'C00-assets',
-  version: '1.6.0',
+  version: '1.7.0',
   updated: '2026-10-07',
   title: { fa: 'نشان‌ها و تصویرها', en: 'Marks & Images' },
   audienceNote: 'سند کاری برای نویسنده و ویراستار، نه برای فراگیر',
@@ -49,7 +49,7 @@ EFL.files['C00A'] = {
   ],
   fonts: [
     { id: 'fa', family: 'Sahel', use: 'همهٔ متن فارسی و انگلیسی جزوه در PDF و Word ساختهٔ Kelk؛ در وب برای فارسی (D-046)', where: ['Word', 'PDF', 'Kelk', 'وب'], note: 'در PDF و Word جاسازی می‌شود و در وب از `assets/fonts/` می‌آید، پس نصبش لازم نیست؛ Tahoma نه' },
-    { id: 'en', family: 'Source Serif 4', use: 'متن انگلیسی در صفحهٔ وب', where: ['وب'], note: 'فعلاً از Google Fonts؛ زیرمجموعهٔ خودمیزبان در 1.4.0' },
+    { id: 'en', family: 'Lens Serif', use: 'متن انگلیسی در صفحهٔ وب', where: ['وب'], note: 'Source Serif 4 که به وزن‌ها و حروف لاتین سایت بریده و به نام Lens Serif شده (D-047)؛ در `assets/fonts/`' },
     { id: 'mono', family: 'JetBrains Mono', use: 'پرامپت‌ها، کد و Idها در صفحهٔ وب', where: ['وب'], note: 'زیرمجموعهٔ خودمیزبان' }
   ],
   handoff: [
