@@ -23,6 +23,12 @@ for (const f of reg.files.filter(f => f.status === 'ready' && f.loaded && f.out)
   if (shown) expect('out/' + f.out, shown[1] === rel && shown[2] === rel && md.includes(line), 'shows ' + shown[1] + ', not ' + rel + ' (run node tools/render.js)');
 }
 
+// every handbook's cover shows this release (the handbooks have no header block after the cover, D-046)
+for (const f of reg.files.filter(f => f.status === 'ready' && f.loaded && f.out && f.kind === 'handbook')) {
+  const cover = read(path.join('out', f.out)).match(/>نسخهٔ (\S+)<\/p>/);
+  expect('out/' + f.out, cover && cover[1] === rel, 'cover shows ' + (cover ? cover[1] : 'no version') + ', not ' + rel + ' (run node tools/render.js)');
+}
+
 // README: the series table and the release section
 const readme = read('README.md');
 const inTable = readme.match(/\| نسخهٔ (\S+) \|$/gm) || [];
