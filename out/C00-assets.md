@@ -65,21 +65,15 @@
 
 ### `logo`
 
-![نشان Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cGF0aCBkPSJNMjQgMTUuMkExMSAxMSAwIDAgMSAyNCAzMS4zQTExIDExIDAgMCAxIDI0IDE1LjJaIiBmaWxsPSIjMUZBM0EwIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQyQjQ1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9zdmc+Cg==)
+![نشان Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzBGNTU2MCIvPjxnIHRyYW5zZm9ybT0ibWF0cml4KC44IDAgMCAuOCA0LjggNC44KSI+PHBhdGggZD0iTTI0IDE1LjJBMTEgMTEgMCAwIDEgMjQgMzEuM0ExMSAxMSAwIDAgMSAyNCAxNS4yWiIgZmlsbD0iI0ZGNkE0RCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI0LjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9nPjwvc3ZnPg==)
 
-نسخهٔ روشن — قاب سرمه‌ای `#1D2B45`، عدسی سبز-آبی `#1FA3A0`. تنها نشان مجموعه: بالای سربرگ هر دو سری، در README و هر جای روشن. دو عدسیِ هم‌پوشان فارسی و انگلیسی‌اند و هم‌پوشانیِ سبز-آبی جایی است که به هم می‌رسند. بازطراحی یا تغییر سبک ممنوع.
-
-### `logo.dark`
-
-![نشان Lens EFL — نسخهٔ تیره](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkxlbnMgRUZMIj48cGF0aCBkPSJNMjQgMTUuMkExMSAxMSAwIDAgMSAyNCAzMS4zQTExIDExIDAgMCAxIDI0IDE1LjJaIiBmaWxsPSIjMkJCOEI0Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJGMUVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9zdmc+Cg==)
-
-نسخهٔ تیره — قاب استخوانی `#F2F1EC`، عدسی `#2BB8B4`. فقط روی زمینهٔ تیره. جزوه‌ها همیشه نسخهٔ روشن را به کار می‌برند.
+کاشی گوشه‌گرد Ocean Teal `#0F5560` با عینک سفید و هم‌پوشانی Coral `#FF6A4D` (D-045). تنها نشان مجموعه، یکی برای زمینهٔ روشن و تیره: بالای سربرگ و جلد هر دو سری، README، سایت و favicon. دو عدسی دو زبان‌اند و هم‌پوشانی جایی است که فارسی کمک می‌کند انگلیسی دیده شود. بازطراحی یا تغییر رنگ فقط با تصمیم تازه.
 
 ### `favicon`
 
-![favicon Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHN0eWxlPi5sZW5ze2ZpbGw6IzFGQTNBMH0uZnJhbWV7c3Ryb2tlOiMxRDJCNDV9QG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXsubGVuc3tmaWxsOiMyQkI4QjR9LmZyYW1le3N0cm9rZTojRjJGMUVDfX08L3N0eWxlPjxwYXRoIGQ9Ik0yNCAxNS4yQTExIDExIDAgMCAxIDI0IDMxLjNBMTEgMTEgMCAwIDEgMjQgMTUuMloiIGNsYXNzPSJsZW5zIi8+PGcgY2xhc3M9ImZyYW1lIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYuNSIgY3k9IjIzLjI1IiByPSIxMSIvPjxjaXJjbGUgY3g9IjMxLjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48cGF0aCBkPSJNNi4yIDE5LjQ1TDIuNSAxMy43NU00MS44IDE5LjQ1TDQ1LjUgMTMuNzUiLz48L2c+PC9zdmc+Cg==)
+![favicon Lens EFL](data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiMwRjU1NjAiLz48ZyB0cmFuc2Zvcm09Im1hdHJpeCguOCAwIDAgLjggNC44IDQuOCkiPjxwYXRoIGQ9Ik0yNCAxNS4yQTExIDExIDAgMCAxIDI0IDMxLjNBMTEgMTEgMCAwIDEgMjQgMTUuMloiIGZpbGw9IiNGRjZBNEQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjE2LjUiIGN5PSIyMy4yNSIgcj0iMTEiLz48Y2lyY2xlIGN4PSIzMS41IiBjeT0iMjMuMjUiIHI9IjExIi8+PHBhdGggZD0iTTYuMiAxOS40NUwyLjUgMTMuNzVNNDEuOCAxOS40NUw0NS41IDEzLjc1Ii8+PC9nPjwvZz48L3N2Zz4=)
 
-نسخهٔ تطبیقی برای اپ و صفحهٔ وب؛ با `prefers-color-scheme` به رنگ‌های تیره می‌رود. پیوند: `<link rel="icon" href="favicon.svg" type="image/svg+xml">`. Word و نمایشگرهای Markdown CSS درونی آن را نادیده می‌گیرند، پس در جزوه به کار نمی‌رود.
+همان نشان، بی برچسب دسترسی‌پذیری؛ کاشی در هر دو تم مرورگر خواناست، پس نسخهٔ تطبیقی لازم نیست. پیوند: `<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">`.
 
 ## جدول‌های ساختنی — Generated Tables
 
@@ -107,7 +101,7 @@
 | `HO.digits` | Word · Kelk | رقم‌ها لاتین می‌مانند (`C.TYP.01`)؛ اگر Word یا قلم آن‌ها را فارسی نشان داد، تنظیم «Numeral» سند را روی Context یا Arabic بگذار، نه Hindi. |
 | `HO.font` | Word · Kelk | قلم کل سند Vazirmatn؛ پرامپت‌ها هم، چون Word قلم کد جدا ندارد. |
 | `HO.progress` | Word · وب | رنگ نویسه‌های نوار پیشرفت از جدول «نوار پیشرفت» همین سند؛ خانهٔ جاری پررنگ است و در Markdown هم پررنگ می‌آید. |
-| `HO.logo` | Word · Kelk · وب | نشان سربرگ همان `logo` (نسخهٔ روشن) است، 48 پیکسل، در Word حدود 1.3 سانتی‌متر؛ SVG است و Kelk مستقیم می‌پذیرد. در وب favicon از `favicon` می‌آید. نشان در 32 پیکسل کاملاً خواناست و در 16 پیکسل دسته‌ها محو می‌شوند — پذیرفته‌شده. |
+| `HO.logo` | Word · Kelk · وب | نشان سربرگ و جلد همان `logo` است، 48 پیکسل، در Word حدود 1.3 سانتی‌متر؛ SVG است و Kelk مستقیم می‌پذیرد. کاشی رنگی است، پس روی زمینهٔ روشن و تیره یکسان دیده می‌شود؛ در 16 پیکسل هم عینک خواناست. |
 | `HO.tables` | Word · وب | سطر سرستون جدول‌ها با `paper` و خط جدول با `line`؛ جدول نقشهٔ جزوه ستون جزوهٔ جاری را پررنگ دارد. |
 | `HO.quote` | Word · وب | نقل‌قول‌ها و بلوک پرامپت روی زمینهٔ `paper`، با نوار کناری `accent` در سمت راست. |
 | `HO.marks` | وب | یک نشان برای همه‌چیز: لوگو، favicon و تصویر کوچک بالای سربرگ. نشان متنی یا نشان جدا برای سری‌ها نداریم؛ اگر در اپ نشانهٔ سری لازم شد، فقط رنگ عوض می‌شود، نه شکل، و favicon همیشه نسخهٔ اصلی می‌ماند. |
