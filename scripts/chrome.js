@@ -91,6 +91,12 @@
         var k = n.getAttribute('data-i18n'); if (c[k] != null) n.textContent = c[k];
       });
       $('brand').setAttribute('aria-label', c.aria.home);
+      $('markBtn').setAttribute('aria-label', c.aria.logo);
+      // English runs in the card are isolated, so the Persian sentence around them keeps its order
+      var tip = $('markTip'); tip.textContent = '';
+      String(c.logoTip || '').split(/([A-Za-z][A-Za-z ,'-]*[A-Za-z])/).forEach(function (part, i) {
+        tip.appendChild(i % 2 ? el('bdi', { lang: 'en', dir: 'ltr' }, part) : document.createTextNode(part));
+      });
       $('brand').setAttribute('href', cfg.brand.href || '#' + HOME_ID);
       $('siteNav').setAttribute('aria-label', c.aria.primaryNav);
       $('drawerNav').setAttribute('aria-label', c.aria.drawerNav);
@@ -288,9 +294,9 @@
       var m = $('brandMeasure');
       m.textContent = Array.from(text).length > n ? Array.from(text).slice(0, n).join('').trim() + '…' : text;
       var w = m.getBoundingClientRect().width;
-      var mark = document.querySelector('#brand .mark').getBoundingClientRect().width;
+      var mark = $('markBtn').getBoundingClientRect().width;
       var vb = $('brandVer'), ver = (!versionGone && !vb.hidden) ? vb.getBoundingClientRect().width + 11 : 0;
-      $('header').style.setProperty('--brand-min', Math.ceil(mark + 11 + w + 1 + ver) + 'px');
+      $('header').style.setProperty('--brand-min', Math.ceil(mark + 10 + w + 1 + ver) + 'px');
     },
 
     evaluate: function () {
@@ -615,10 +621,25 @@
     out.push({ name: 'Language buttons ≥ 24×24 px (WCAG 2.5.8)', ok: small.length === 0 });
     return out;
   }
+  /* ---------------------------- the mark's card: what the logo means ----------------------------
+     hover or keyboard focus shows it (CSS); a click or tap pins it open, a second click, Escape or a click
+     elsewhere closes it — so it works on touch screens, where a button may never get focus (as in Nullpunkt) */
+  var markTip = {
+    init: function () {
+      var b = $('markBtn'), wrap = b.parentNode;
+      function set(open) { wrap.setAttribute('data-open', open ? 'on' : 'off'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      set(false);
+      b.addEventListener('click', function (e) { e.stopPropagation(); set(wrap.getAttribute('data-open') !== 'on'); });
+      document.addEventListener('click', function () { if (wrap.getAttribute('data-open') === 'on') set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.getAttribute('data-open') === 'on') { set(false); b.focus(); } });
+    }
+  };
+
   /* ---------------------------- boot ------------------------------------ */
   S.cfg = initialConfig();
   S.lang = pickLang(S.cfg);
   navrow.init();
+  markTip.init();
   $('brand').addEventListener('click', function (e) {
     if (S.cfg.brand.href) return;                // a page under the home page: the brand leads home
     e.preventDefault(); spy.goTo(HOME_ID, false);

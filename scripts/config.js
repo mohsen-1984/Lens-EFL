@@ -45,10 +45,12 @@
             fa: {
                 org: (H.brand && H.brand.fa) || 'لنز', orgShort: (H.brand && H.brand.fa) || 'لنز',
                 dept: (H.title && H.title.fa) || '',
+                // what the logo means: the card under the header's mark (D-045)
+                logoTip: 'نشان لنز یک عینک است با دو عدسی: یکی فارسی و یکی انگلیسی. جای هم‌پوشانی دو عدسی، به رنگ مرجانی، همان دریچه‌ای است که این جزوه‌ها از آن نگاه می‌کنند: آنچه از فارسی می‌دانی کمک می‌کند انگلیسی را ببینی. نام «لنز» هم از همین عدسی است: English through the Lens of Persian.',
                 skip: 'پرش به محتوا', repo: 'GitHub',
                 foot: { languages: 'زبان‌ها', repo: 'کد و داده در GitHub', kelk: 'PDF و Word با کلک (Kelk)', contact: 'تماس', license: 'مجوز محتوا (CC BY-SA 4.0)',
                         credits: 'لنز — Lens EFL · رایگان و آزاد · PDF و Word ساختهٔ کلک (Kelk)' },
-                aria: { home: 'خانه', openMenu: 'باز کردن منو', closeMenu: 'بستن منو', menuDialog: 'منوی ناوبری',
+                aria: { home: 'خانه', logo: 'نشان لنز: چرا عینک؟', openMenu: 'باز کردن منو', closeMenu: 'بستن منو', menuDialog: 'منوی ناوبری',
                         primaryNav: 'ناوبری اصلی', drawerNav: 'پیوندهای منو', sectionNav: 'ناوبری بخش‌ها',
                         repo: 'کد و داده در GitHub', toggleTheme: 'تعویض روشن و تیره', language: 'زبان',
                         switchTo: 'تغییر به {x}', version: 'نسخهٔ {x}', footerNav: 'پیوندهای سایت' },
