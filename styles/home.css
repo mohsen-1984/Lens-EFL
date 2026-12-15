@@ -121,3 +121,4 @@ figcaption{margin-top:1.8rem;min-height:7.5rem}
   .say small{display:none}
 }
 .files .read{font-weight:700}
+.notfound{grid-template-columns:1fr;min-height:50vh;align-content:center}

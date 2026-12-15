@@ -13,7 +13,7 @@ const path = require('path'), fs = require('fs');
 const { open, sleep } = require('./cdp.js');
 const root = path.join(__dirname, '..');
 // the home page, a lesson of each series, a handbook's page, a foundations section, the longest appendix
-const PAGES = ['index.html', 'read.html?u=G-L01', 'read.html?u=P-L05', 'read.html?u=G02', 'read.html?u=G01-S05', 'read.html?u=G05-APX-C'];
+const PAGES = ['index.html', '404.html', 'read.html?u=G-L01', 'read.html?u=P-L05', 'read.html?u=G02', 'read.html?u=G01-S05', 'read.html?u=G05-APX-C'];
 const nameOf = p => p.replace(/\.html/, '').replace(/\?u=/, '-');
 const shotsAt = process.argv.indexOf('--shots'), SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
@@ -46,7 +46,7 @@ async function main() {
       }
       // Home and the brand go to the very top
       await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-      for (const sel of p === 'index.html' ? ['#brand', '#siteNav .navlink'] : ['#siteNav .navlink']) {
+      for (const sel of p === '404.html' ? [] : p === 'index.html' ? ['#brand', '#siteNav .navlink'] : ['#siteNav .navlink']) {
         await page.evaluate('scrollTo(0, document.documentElement.scrollHeight); true'); await sleep(200);
         await page.evaluate(`document.querySelector('${sel}').click(); true`);
         await page.until('scrollY === 0', 5000);      // a long page scrolls longer
@@ -101,6 +101,20 @@ async function everyUnit() {
       const r = await page.send('Page.printToPDF', { preferCSSPageSize: false, paperWidth: 8.27, paperHeight: 11.69, printBackground: false });
       fs.writeFileSync(path.join(SHOTS, 'print-' + u + '.pdf'), Buffer.from(r.result.data, 'base64'));
     }
+    // the text size: A+ makes the lesson's text larger, and the next page keeps it; A− at the smallest step is off
+    await go('G-L03');
+    const fs0 = () => page.evaluate('parseFloat(getComputedStyle(document.querySelector("section.doc.text p")).fontSize)');
+    const before = await fs0();
+    await page.evaluate('document.getElementById("larger").click(); document.getElementById("larger").click(); true');
+    const bigger = await fs0();
+    await go('G-L04');
+    const kept = await fs0();
+    await page.evaluate('for (let i = 0; i < 9; i++) document.getElementById("smaller").click(); true');
+    const off = await page.evaluate('document.getElementById("smaller").disabled');
+    await page.evaluate('localStorage.removeItem("lens.textSize"); true');
+    if (!(bigger > before * 1.15 && Math.abs(kept - bigger) < .5 && off)) fail('the text size: ' + JSON.stringify({ before, bigger, kept, off }));
+    if (!await page.evaluate('/^mailto:.*G-L04/.test(decodeURIComponent(document.querySelector(".report a").href))')) fail('the report link does not name the page');
+
     // the rail: beside the text on a wide screen, in the drawer on a phone; the partner and the next step
     await go('G-L08');
     const look = () => page.evaluate(`({ side: !!document.querySelector('main > .rail').getClientRects().length, drawer: getComputedStyle(document.getElementById('drawerPath')).display !== 'none',

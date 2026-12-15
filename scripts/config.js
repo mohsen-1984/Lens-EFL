@@ -65,12 +65,18 @@
         // the reader (read.html): what differs from the chrome above, and its words
         reader: {
             page: 'read.html', start: 'G01',
+            // the text size: steps of the reader's text, remembered per browser (lens.textSize)
+            textSizes: [0.9, 1, 1.1, 1.2, 1.35], textSize: 1,
+            // «report a problem on this page»: a mail to the author, the page's id in its subject
+            report: { email: contact, subject: 'Lens EFL: {id}' },
             chrome: { brand: { href: 'index.html' } },
             fa: { topLink: 'آغاز صفحه', home: 'خانه', path: 'جای این صفحه', prev: 'قبلی', next: 'بعدی', contents: 'فهرست این جزوه',
                   lessons: 'درس‌ها', sections: 'بخش‌ها', after: 'پس از درس‌ها', series: 'جزوه‌های این سری', files: 'دریافت این جزوه',
                   print: 'چاپ', handbookPage: 'آغاز و فهرست جزوه', turn: 'صفحهٔ قبل و بعد',
                   rail: 'مسیر درس‌ها', railNote: 'یک درس گرامر، بعد درس تلفظ هم‌شماره', G: 'گرامر', P: 'تلفظ', stage: 'جزوهٔ {n}', foundations: 'مبانی',
                   partner: { G: 'همتای گرامر', P: 'همتای تلفظ' }, lesson: { G: 'درس گرامر {n}', P: 'درس تلفظ {n}' }, step: 'قدم بعد در مسیر',
+                  smaller: 'متن کوچک‌تر', larger: 'متن بزرگ‌تر', textSize: 'اندازهٔ متن',
+                  report: 'اشکالی در این صفحه دیدی؟ گزارش بده', reportBody: 'صفحه: {url}\n\nچه اشکالی دیدی؟\n',
                   missing: 'این صفحه پیدا نشد. از فهرست جزوه‌ها شروع کن.' }
         },
         // header actions, one list: primary never leaves the header; secondary may move into the drawer

@@ -3,6 +3,11 @@
 /* Sahel, from Kelk (assets/fonts/, SIL OFL 1.1, by Saber Rastikerdar): one variable file, every weight (D-046) */
 @font-face { font-family: 'Sahel'; src: url('../assets/fonts/Sahel-VF.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
 
+/* Lens Serif: Source Serif 4 (Adobe, SIL OFL 1.1) cut to the site's weights and Latin letters, renamed as the
+   licence asks (tools/fonts/lens-serif.sh, D-047) */
+@font-face { font-family: 'Lens Serif'; src: url('../assets/fonts/LensSerif-Regular.woff') format('woff'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lens Serif'; src: url('../assets/fonts/LensSerif-Italic.woff') format('woff'); font-weight: 400 700; font-style: italic; font-display: swap; }
+
 /* ---------- fonts: --font-fa for Persian (and the page), --font-en for English runs ---------- */
 [lang]               { font-family: var(--font-fa); }
 [lang="en"]          { font-family: var(--font-en); }

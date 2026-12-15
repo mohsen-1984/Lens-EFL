@@ -22,7 +22,7 @@
 
   /* ── type ── */
   --font-fa: 'Sahel', Tahoma, system-ui, sans-serif;
-  --font-en: 'Source Serif 4', Georgia, serif;
+  --font-en: 'Lens Serif', Georgia, serif;   /* Source Serif 4, cut and renamed (D-047) */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --text-xs: .78rem;  --text-sm: .88rem;  --text-md: 1rem;  --text-body: 1.0625rem;  --text-lg: 1.2rem;
   --text-xl: 1.45rem;  --text-2xl: clamp(1.7rem, 5vw, 2.4rem);

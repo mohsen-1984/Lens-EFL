@@ -3,7 +3,7 @@
 | منبع | کجا | مجوز | پدیدآورنده |
 |---|---|---|---|
 | قلم ساحل — Sahel | `assets/fonts/Sahel-VF.woff2` برای صفحهٔ وب، با `SAHEL-LICENSE-OFL.txt`؛ جاسازی‌شده در فایل‌های PDF و Word دریافت‌ها؛ هر دو از Kelk | SIL Open Font License 1.1 | زنده‌یاد صابر راستی‌کردار — [rastikerdar.github.io](https://rastikerdar.github.io/) |
-| Source Serif 4 | متن انگلیسی صفحهٔ وب، از Google Fonts | SIL Open Font License 1.1 | Adobe |
+| Source Serif 4، به نام Lens Serif | `assets/fonts/LensSerif-*.woff` برای متن انگلیسی صفحهٔ وب، با `LENS-SERIF-LICENSE-OFL.txt`؛ بریده به وزن‌های 400 تا 700 و حروف لاتین. نام «Source» در مجوز رزرو شده، پس نسخهٔ بریده نام دیگری دارد | SIL Open Font License 1.1 | Adobe |
 | JetBrains Mono | پرامپت‌ها و کد در صفحهٔ وب آینده | SIL Open Font License 1.1 | JetBrains |
 | Lucide | نام نمادها در داده؛ صفحهٔ وب آینده | ISC | Lucide contributors |
 | marked | `vendor/marked.umd.min_18.0.14.js`: Markdown به HTML برای خوانندهٔ وب | MIT | Christopher Jeffrey و MarkedJS |
