@@ -1,5 +1,8 @@
 /* The base: fonts, the reset, focus, icons, the skip link. Every value is a token of styles/tokens.css. */
 
+/* Sahel, from Kelk (assets/fonts/, SIL OFL 1.1, by Saber Rastikerdar): one variable file, every weight (D-046) */
+@font-face { font-family: 'Sahel'; src: url('../assets/fonts/Sahel-VF.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
 /* ---------- fonts: --font-fa for Persian (and the page), --font-en for English runs ---------- */
 [lang]               { font-family: var(--font-fa); }
 [lang="en"]          { font-family: var(--font-en); }
