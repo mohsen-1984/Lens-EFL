@@ -1,7 +1,7 @@
 /**
  * The web reader (read.html): one unit of a handbook per page — ?u=G-L01 (a lesson), ?u=G01-S05 (a section of a
  * foundations handbook), ?u=G02-REV (a part after the lessons) — or a handbook's own page, ?u=G02: its introduction
- * and contents. The text is lib/Html.js's, the header is the cover data. Runs before site/chrome.js: it makes the
+ * and contents. The text is lib/Html.js's, the header is the cover data. Runs before scripts/chrome.js: it makes the
  * page's parts the chrome's nav, so the nav-row, the drawer and the dots follow the reader through the lesson.
  */
 (function () {

@@ -1,7 +1,7 @@
 /**
  * The page chrome — navigation chrome v4 (header with brand and version, nav and nav-row, drawer, scroll-spy and
  * dot-nav, footer), ported from the template's reference implementation with its playground and demo parts taken
- * out. Every knob comes from window.LensSite (site/config.js); the page brings its own sections (section.doc with
+ * out. Every knob comes from window.LensSite (scripts/config.js); the page brings its own sections (section.doc with
  * the ids of LensSite.content.<lang>.nav). Exposes window.NavChrome ({ update, setLanguage, drawer, state, checks }).
  */
 (function () {
@@ -133,6 +133,7 @@
       var ver = cfg.version && cfg.version.text ? String(cfg.version.text) : '';
       [['brandVer', cfg.version.header], ['drawerVer', cfg.version.header], ['footVer', cfg.version.footer]].forEach(function (p) {
         var b = $(p[0]); b.textContent = ver ? 'v' + ver : '';
+        if (cfg.version.href) b.setAttribute('href', cfg.version.href); else b.removeAttribute('href');
         b.hidden = !(ver && p[1]);
         if (ver) b.setAttribute('aria-label', c.aria.version.replace('{x}', ver)); else b.removeAttribute('aria-label');
       });
@@ -161,13 +162,23 @@
         });
         nav.appendChild(g);
       }
-      [['repo', f.repo, true], ['contact', f.contact, false], ['license', f.license, true]].forEach(function (l) {
+      [['repo', f.repo, true], ['kelk', f.kelk, true], ['contact', f.contact, false], ['license', f.license, true]].forEach(function (l) {
         if (!l[1]) return;
         var a = el('a', { href: l[1] }, c.foot[l[0]]);
         if (l[2]) { a.target = '_blank'; a.rel = 'noopener'; }
         nav.appendChild(a);
       });
-      $('footCredits').textContent = c.foot.credits;
+      // the credits line: its named parts become links (foot.creditLinks: { 'words in the line': 'address' })
+      var cr = $('footCredits'), text = c.foot.credits, links = f.creditLinks || {};
+      cr.textContent = '';
+      Object.keys(links).forEach(function (w) {
+        var i = text.indexOf(w);
+        if (i < 0) return;
+        cr.appendChild(document.createTextNode(text.slice(0, i)));
+        var a = el('a', { href: links[w], target: '_blank', rel: 'noopener' }, w);
+        cr.appendChild(a); text = text.slice(i + w.length);
+      });
+      cr.appendChild(document.createTextNode(text));
     }
   };
 

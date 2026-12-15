@@ -16,7 +16,7 @@ Read only what the task needs, in this order:
 3. [`CHANGELOG.md`](CHANGELOG.md): `[Unreleased]` and the newest release.
 4. For the task at hand only:
    - content: the rule document it touches in `out/`, searched by the rule's id;
-   - code: [`lib/README.md`](lib/README.md), [`tools/README.md`](tools/README.md), [`site/README.md`](site/README.md);
+   - code: [`lib/README.md`](lib/README.md), [`tools/README.md`](tools/README.md), [`scripts/README.md`](scripts/README.md), [`styles/README.md`](styles/README.md);
    - covers and downloads: Kelk's `lib/docs/DESIGNED.md` at the pinned version (`tools/kelk.json`);
    - a release: [`docs/RELEASING.md`](docs/RELEASING.md).
 

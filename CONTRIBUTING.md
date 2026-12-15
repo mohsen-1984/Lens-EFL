@@ -8,7 +8,7 @@ releases. The release checklist is [`docs/RELEASING.md`](docs/RELEASING.md).
 
 | Path | What it is |
 |---|---|
-| `index.html`, `read.html`, `site/`, `assets/` | The site (GitHub Pages serves the repository's root): the home page, the reader, their scripts and styles, `site/config.js` (the one config object), the logo |
+| `index.html`, `read.html`, `scripts/`, `styles/`, `assets/` | The site (GitHub Pages serves the repository's root): the home page, the reader, their scripts (`scripts/config.js`, the one config object) and token-based styles, the logo |
 | `build.html` | Build and check the handbooks in the browser |
 | `data/` | The only source of content: the series' rules, the handbooks, the catalog (`registry.js`) |
 | `out/` | The generated Markdown, never edited by hand |
@@ -29,7 +29,7 @@ Every folder has a README saying what is in it.
   from `file://`; every library is in `vendor/`.
 - **Right to left first.** Persian is the page's language; English inside it is set left to right run by run
   (`lib/Html.js`).
-- **Parametric.** A behavior of the site is a setting in `site/config.js`, with its default.
+- **Parametric.** A behavior of the site is a setting in `scripts/config.js`, with its default.
 - **House style.** Plain, short sentences. English in code, comments, commit messages and the developer documents;
   Persian in `README.md`, `CHANGELOG.md`, the roadmap, the backlog and the decisions. Numerals in ASCII digits.
 
@@ -50,6 +50,7 @@ even inside a Persian sentence (D-033).
 | `node tools/check-version.js` | The release number agrees everywhere |
 | `node tests/cover.test.js` | The cover rules fire on their cases |
 | `node tests/html.test.js` | Every handbook converts to HTML, the same text letter for letter |
+| `node tests/contrast.test.js` | Every text and indicator color pair of both themes meets WCAG AA; no raw color outside `styles/tokens.css` |
 | `node tools/headless-site.js` | The site's pages at 12 widths, every reader page at 360 px |
 | `node tools/headless-build.js` | `build.html` gives the same Markdown as Node |
 
