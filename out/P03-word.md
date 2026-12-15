@@ -82,9 +82,9 @@
 <table style="width:100%;">
 <tr>
 <td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; border-right:3pt solid #B5760F; padding:12pt 14pt;">
-<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">نسخهٔ 1.1.0</p>
-<p style="font-size:9pt; color:#3C4A63;">16 آذر 1405</p>
-<p style="font-size:8.5pt; color:#7A8496;">December 7, 2026</p>
+<p style="font-size:9pt; font-weight:bold; color:#3C4A63;">نسخهٔ 1.2.0</p>
+<p style="font-size:9pt; color:#3C4A63;">24 آذر 1405</p>
+<p style="font-size:8.5pt; color:#7A8496;">December 15, 2026</p>
 </td>
 <td style="width:50%; text-align:right; vertical-align:top; background-color:#F5F7F9; padding:12pt 14pt;">
 <p style="font-size:8.5pt; color:#3C4A63;">تماس با پدیدآورنده، از جمله پیشنهاد بازبینی یا بهبود:</p>
