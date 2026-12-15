@@ -32,7 +32,7 @@ const current = readme.match(/نسخهٔ فعلی \*\*(\S+)\*\*/);
 expect('README.md', current && current[1] === rel, 'release section says ' + (current ? current[1] : 'nothing'));
 
 // CHANGELOG: the newest section is this release
-const newest = read('CHANGELOG.md').match(/^## (\S+)/m);
+const newest = read('CHANGELOG.md').match(/^## \[(\d[^\]]*)\]/m);   // [Unreleased] is skipped
 expect('CHANGELOG.md', newest && newest[1] === rel, 'newest section is ' + (newest ? newest[1] : 'missing'));
 
 // the site reads the release from the registry and writes no number of its own
